@@ -1,147 +1,147 @@
 PRODUCT REQUIREMENTS DOCUMENT (PRD)
 
-Frontend Engineering Lab
+            Frontend Engineering Lab
 
----
+            ---
 
-1. Product Overview
+            1. Product Overview
 
-Frontend Engineering Lab adalah aplikasi web yang menyediakan kumpulan demonstrasi fitur frontend interaktif.
+            Frontend Engineering Lab is a web application that provides a collection of interactive frontend feature demonstrations.
 
-Pengunjung dapat mencoba berbagai fitur secara langsung sekaligus mempelajari implementasi teknis, logika pemrograman, pengelolaan state, dan komunikasi API di balik setiap fitur.
+            Visitors can interact with various features firsthand while exploring the technical implementation, programming logic, state management, and API communication behind each one.
 
-Aplikasi ini juga berfungsi sebagai public portfolio project untuk menunjukkan kemampuan frontend engineering.
+            The application also serves as a public portfolio project to showcase frontend engineering proficiency.
 
-2. Product Goals
+            2. Product Goals
 
-1. Menampilkan kemampuan membangun fitur frontend menggunakan React dan TypeScript.
-1. Menyediakan demonstrasi fitur yang dapat digunakan langsung oleh pengunjung.
-1. Menjelaskan implementasi teknis setiap fitur.
-1. Menunjukkan pemahaman tentang data flow dan business logic.
-1. Menyediakan proyek portfolio yang dapat diakses secara publik.
+            1. Demonstrate the ability to build frontend features using React and TypeScript.
+            2. Provide feature demonstrations that visitors can interact with directly.
+            3. Explain the technical implementation of each feature.
+            4. Showcase an understanding of data flow and business logic.
+            5. Provide a publicly accessible portfolio project.
 
-1. Target Users
+            3. Target Users
 
-- Recruiter yang ingin mengevaluasi kemampuan frontend developer.
-- Developer yang ingin melihat contoh implementasi fitur.
-- Pengunjung yang ingin mencoba demonstrasi fitur frontend.
+            - Recruiters looking to evaluate a frontend developer's skills.
+            - Developers seeking examples of feature implementations.
+            - Visitors interested in exploring frontend feature demonstrations.
 
-4. Technology Stack
+            4. Technology Stack
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS v4
-- React Router
-- Lucide React
-- Git dan GitHub
+            - React
+            - TypeScript
+            - Vite
+            - Tailwind CSS v4
+            - React Router
+            - Lucide React
+            - Git and GitHub
 
-5. Application Architecture
+            5. Application Architecture
 
-Satu aplikasi React dengan satu repository GitHub.
+            A single React application hosted in one GitHub repository.
 
-Aplikasi memiliki:
+            The application includes:
 
-- Header navigation.
-- Left sidebar navigation.
-- Main content area.
-- Right-side page navigation.
-- Feature demonstration area.
-- Technical documentation area.
+            - Header navigation.
+            - Left sidebar navigation.
+            - Main content area.
+            - Right-side page navigation.
+            - Feature demonstration area.
+            - Technical documentation area.
 
-Setiap fitur memiliki halaman tersendiri.
+            Each feature has its own page.
 
-6. Main Navigation
+            6. Main Navigation
 
-Getting Started
+            Getting Started
 
-- Introduction
-- Project Overview
-- Tech Stack
+            - Introduction
+            - Project Overview
+            - TechStack
 
-Features (Interactive Lab)
+            Features (Interactive Lab)
 
-- Shopping Cart
-- Checkout Flow
-- API Integration
-- Form Handling
-- Data Table
-- Authentication
-- File Upload
-- Dashboard
+            - Shopping Cart
+            - Checkout Flow
+            - API Integration
+            - Form Handling
+            - Data Tables
+            - Authentication
+            - Upload files
+            - Dashboards
 
-Resources
+            Resources
 
-- Source Code
-- Deployment (Live)
+            - Source Code
+            - Deployment (Live)
 
-7. Feature Page Standard
+            7. Feature Page Standard
 
-Setiap halaman fitur memiliki:
+            Each feature page has:
 
-1. Feature Overview
-2. Interactive Demo
-3. How It Works
-4. Code Example
-5. Data Flow
-6. Edge Cases
-7. Key Concepts
+            1. Feature Overview
+            2. Interactive Demo
+            3. How It Works
+            4. Code Examples
+            5. Data Flow
+            6. Edge Cases
+            7. Key Concepts
 
-8. Design Requirements
+            8. Design Requirements
 
-Design reference: User-provided Frontend Engineering Lab screenshot.
+            Design reference: User-provided Frontend Engineering Lab screenshot.
 
-The implementation must preserve the reference's main visual structure:
+            The implementation must preserve the reference's main visual structure:
 
-- Top header navigation.
-- Left navigation sidebar.
-- Central content section.
-- Right-side table of contents.
-- Interactive demonstration.
-- Technical documentation sections.
+            - Top header navigation.
+            - Left navigation sidebar.
+            - Central content section.
+            - Right-side table of contents.
+            - Interactive demonstrations.
+            - Technical documentation sections.
 
-Design adjustments are allowed for:
+            Design adjustments are allowed for:
 
-- Color palette.
-- Typography.
-- Spacing.
-- Component dimensions.
-- Border and shadow.
-- Responsive layout.
+            - Color palette.
+            - Typography.
+            - Spacing.
+            - Component dimensions.
+            - Borders and shadows.
+            - Responsive layout.
 
-Major layout changes require approval.
+            Major layout changes require approval.
 
-9. Responsive Requirements
+            9. Responsive Requirements
 
-The application must support:
+            The application must support:
 
-- Desktop: primary three-column experience.
-- Tablet: adaptive navigation and content layout.
-- Mobile: drawer navigation and vertically stacked content.
+            - Desktop: primary three-column experience.
+            - Tablets: adaptive navigation and content layout.
+            - Mobile: drawer navigation and vertically stacked content.
 
-All interactive features must remain usable on touch devices.
+            All interactive features must remain usable on touch devices.
 
-10. Development Strategy
+            10. Development Strategy
 
-Development will follow a feature-by-feature approach.
+            Development will follow a feature-by-feature approach.
 
-Each feature must be implemented, tested, documented, and reviewed before moving to the next feature.
+            Each feature must be implemented, tested, documented, and reviewed before moving to the next feature.
 
-Initial development priority:
+            Initial development priorities:
 
-1. Project foundation.
-2. Global application layout.
-3. Navigation system.
-4. Shopping Cart.
-5. Checkout Flow.
-6. API Integration.
-7. Remaining features.
+            1. Project foundation.
+            2. Global application layout.
+            3. Navigation system.
+            4. Shopping Carts.
+            5. Checkout Flow.
+            6. API Integration.
+            7. Remaining features.
 
-8. Project Success Criteria
+            8. Project Success Criteria
 
-- Application is publicly accessible.
-- Responsive design works across device sizes.
-- Every feature demonstration is functional.
-- Technical documentation reflects the actual implementation.
-- Source code is organized and maintainable.
-- The project can be presented as a frontend engineering portfolio.
+            - Application is publicly accessible.
+            - Responsive design works across device sizes.
+            - Every feature demonstration is functional.
+            - Technical documentation reflects the actual implementation.
+            - Source code is organized and maintainable.
+            - The project can be presented as a frontend engineering portfolio.
