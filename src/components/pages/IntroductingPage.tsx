@@ -1,17 +1,18 @@
+import { ChevronRight } from "lucide-react";
+
 function IntroductionPage() {
   return (
     <div className="mx-auto max-w-5xl">
       {/* Page Header */}
-      <header className="mb-10">
-        <span className="text-sm font-semibold uppercase tracking-wider text-purple-600">
-          Getting Started
+      <header className="mb-6">
+        <span className="flex items-center text-md font-semibold tracking-wider text-gray-400">
+          Getting Started <ChevronRight size={18} className="mx-2" />{" "}
+          <span className="text-purple-600">Introduction</span>
         </span>
-
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-900">
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900">
           Introduction
         </h1>
-
-        <p className="mt-4 max-w-3xl text-base leading-7 text-gray-600">
+        <p className="mt-2 max-w-3xl text-base text-gray-600">
           Welcome to Frontend Engineering Lab. Explore practical frontend
           engineering concepts through interactive demonstrations and
           documentation.
@@ -19,18 +20,16 @@ function IntroductionPage() {
       </header>
 
       {/* About the Project */}
-      <section className="rounded-xl border border-gray-200 p-6">
+      <section className="rounded-xl border border-gray-200 p-4">
         <h2 className="text-xl font-semibold text-gray-900">
           What is Frontend Engineering Lab?
         </h2>
-
-        <div className="mt-4 space-y-4 leading-7 text-gray-600">
+        <div className="mt-2 space-y-2 text-gray-600">
           <p>
             Frontend Engineering Lab is a hands-on learning project designed to
             explore frontend engineering concepts through practical examples,
             interactive features, and structured documentation.
           </p>
-
           <p>
             Rather than simply reading about concepts, you can interact with
             each feature, explore its implementation, and understand how
@@ -40,17 +39,15 @@ function IntroductionPage() {
       </section>
 
       {/* Learning Objectives */}
-      <section className="mt-10">
+      <section className="mt-6">
         <h2 className="text-xl font-semibold text-gray-900">
-          What You Will Learn
+          What You Will Learn?
         </h2>
-
-        <p className="mt-3 text-gray-600">
+        <p className="mt-2 text-gray-600">
           Explore essential frontend engineering concepts through hands-on
           practice.
         </p>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {[
             {
               title: "Component Architecture",
