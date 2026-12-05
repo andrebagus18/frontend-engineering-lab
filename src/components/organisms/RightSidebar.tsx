@@ -8,7 +8,7 @@ type RightSidebarProps = {
 
 function RightSidebar({ sections, concepts }: RightSidebarProps) {
   return (
-    <aside className="hidden w-60 shrink-0 border-l border-gray-200 px-5 py-8 xl:block">
+    <aside className="hidden w-56 shrink-0 border-l border-gray-200 px-5 py-8 xl:block">
       {/* On This Page */}
       <div>
         <h3 className="text-sm font-semibold text-gray-900">On This Page</h3>

@@ -1,5 +1,5 @@
 import { Sun } from "lucide-react";
-import GithubLogo from "../../assets/github.webp";
+import GithubLogo from "../../assets/images/logo/github.webp";
 
 function Header() {
   return (
