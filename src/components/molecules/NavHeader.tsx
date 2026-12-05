@@ -1,4 +1,4 @@
-import { navigationItems } from "../atoms/Navigation";
+import { navigationItems } from "../data/Navigation";
 import { ActivityIcon, ChevronRight } from "lucide-react";
 import { useLocation } from "react-router";
 

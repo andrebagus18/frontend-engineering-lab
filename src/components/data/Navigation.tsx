@@ -18,12 +18,36 @@ export const navigationItems = [
     path: "/introduction",
     desc: "Welcome to Frontend Engineering Lab. Explore practical frontend engineering concepts through interactive demonstrations and documentation.",
     icon: Info,
+    sections: [
+      { id: "about-project", title: "About the Project" },
+      { id: "learning-objectives", title: "Learning Objectives" },
+      { id: "interactive-features", title: "Interactive Features" },
+      { id: "getting-started", title: "Getting Started" },
+    ],
+    concepts: [
+      "React",
+      "TypeScript",
+      "Components",
+      "Routing",
+      "State Management",
+    ],
   },
   {
     section: "Getting Started",
     name: "Project Overview",
     path: "/project-overview",
+    desc: `Frontend Engineering Lab is designed to provide hands-on experience with essential frontend engineering concepts.
+    The project focuses on building practical interactive features
+    while understanding component architecture, state management, data
+    handling, and application workflows.`,
     icon: Package,
+    sections: [
+      { id: "project-scope", title: "Project Scope" },
+      { id: "application-architecture", title: "Architecture" },
+      { id: "project-structure", title: "Project Structure" },
+      { id: "development-approach", title: "Development" },
+    ],
+    concepts: ["Architecture", "Atomic Design", "Feature Based", "Routing"],
   },
   {
     section: "Features",

@@ -1,6 +1,6 @@
 import { NavLink } from "react-router";
 import { CodeXml, ExternalLink, Send } from "lucide-react";
-import { navigationItems } from "../atoms/Navigation";
+import { navigationItems } from "../data/Navigation";
 
 function Sidebar() {
   const startedFilter = navigationItems.filter(
