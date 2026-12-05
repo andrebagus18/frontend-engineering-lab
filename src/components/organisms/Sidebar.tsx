@@ -1,77 +1,15 @@
-import { Link, NavLink } from "react-router";
-import {
-  ShoppingCart,
-  CreditCard,
-  Plug,
-  FileText,
-  Table,
-  ShieldCheck,
-  Upload,
-  LayoutDashboard,
-  Info,
-  Package,
-  LucideCodeXml,
-  CodeXml,
-  ExternalLink,
-  Send,
-} from "lucide-react";
-
-const started = [
-  {
-    name: "Introduction",
-    path: "/introduction",
-    icon: Info,
-  },
-  {
-    name: "Project Overview",
-    path: "/project-overview",
-    icon: Package,
-  },
-];
-const features = [
-  {
-    name: "Shopping Cart",
-    path: "/shopping-cart",
-    icon: ShoppingCart,
-  },
-  {
-    name: "Checkout Flow",
-    path: "/checkout-flow",
-    icon: CreditCard,
-  },
-  {
-    name: "Api Integration",
-    path: "/api-integration",
-    icon: Plug,
-  },
-  {
-    name: "Form Handling",
-    path: "/form-handling",
-    icon: FileText,
-  },
-  {
-    name: "Data Table",
-    path: "/data-table",
-    icon: Table,
-  },
-  {
-    name: "Authentication",
-    path: "/authentication",
-    icon: ShieldCheck,
-  },
-  {
-    name: "File Upload",
-    path: "/file-upload",
-    icon: Upload,
-  },
-  {
-    name: "Dashboard",
-    path: "/dashboard",
-    icon: LayoutDashboard,
-  },
-];
+import { NavLink } from "react-router";
+import { CodeXml, ExternalLink, Send } from "lucide-react";
+import { navigationItems } from "../data/Navigation";
 
 function Sidebar() {
+  const startedFilter = navigationItems.filter(
+    (item) => item.section === "Getting Started",
+  );
+  const featuresFilter = navigationItems.filter(
+    (item) => item.section === "Features",
+  );
+
   return (
     <aside className="w-64 border-r border-gray-300 shrink-0 px-4 py-6">
       <section>
@@ -79,18 +17,18 @@ function Sidebar() {
           Getting Started
         </h2>
         <nav className="flex flex-col gap-1 ml-4">
-          {started.map((start) => {
-            const Icon = start.icon;
+          {startedFilter.map((item) => {
+            const Icon = item.icon;
             return (
               <NavLink
-                key={start.path}
-                to={start.path}
+                key={item.path}
+                to={item.path}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-purple-100 text-purple-700 font-semibold" : "text-gray-700 hover:bg-gray-100"}`
                 }
               >
                 <Icon size={18} />
-                <span>{start.name}</span>
+                <span>{item.name}</span>
               </NavLink>
             );
           })}
@@ -104,18 +42,18 @@ function Sidebar() {
           FEATURES (Interactive Lab)
         </h2>
         <nav className="flex flex-col gap-1 ml-4">
-          {features.map((feature) => {
-            const Icon = feature.icon;
+          {featuresFilter.map((item) => {
+            const Icon = item.icon;
             return (
               <NavLink
-                key={feature.path}
-                to={feature.path}
+                key={item.path}
+                to={item.path}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-purple-100 text-purple-700 font-semibold" : "text-gray-700 hover:bg-gray-100"}`
                 }
               >
                 <Icon size={18} />
-                <span>{feature.name}</span>
+                <span>{item.name}</span>
               </NavLink>
             );
           })}
