@@ -1,26 +1,17 @@
-import { ChevronRight } from "lucide-react";
+import NavHeader from "../molecules/NavHeader";
+import { NavLink } from "react-router";
 
 function IntroductionPage() {
   return (
     <div className="mx-auto max-w-5xl">
       {/* Page Header */}
-      <header className="mb-6">
-        <span className="flex items-center text-md font-semibold tracking-wider text-gray-400">
-          Getting Started <ChevronRight size={18} className="mx-2" />{" "}
-          <span className="text-purple-600">Introduction</span>
-        </span>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900">
-          Introduction
-        </h1>
-        <p className="mt-2 max-w-3xl text-base text-gray-600">
-          Welcome to Frontend Engineering Lab. Explore practical frontend
-          engineering concepts through interactive demonstrations and
-          documentation.
-        </p>
-      </header>
+      <NavHeader />
 
       {/* About the Project */}
-      <section className="rounded-xl border border-gray-200 p-4">
+      <section
+        id="about-project"
+        className="rounded-xl border border-gray-200 p-4"
+      >
         <h2 className="text-xl font-semibold text-gray-900">
           What is Frontend Engineering Lab?
         </h2>
@@ -39,7 +30,7 @@ function IntroductionPage() {
       </section>
 
       {/* Learning Objectives */}
-      <section className="mt-6">
+      <section id="learning-objectives" className="mt-6">
         <h2 className="text-xl font-semibold text-gray-900">
           What You Will Learn?
         </h2>
@@ -75,6 +66,134 @@ function IntroductionPage() {
               <p className="mt-2 text-sm leading-6 text-gray-600">
                 {item.description}
               </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Interactive Features */}
+      <section id="interactive-features" className="mt-12">
+        <div>
+          <h2 className="text-xl font-semibold text-gray-900">
+            Explore Interactive Features
+          </h2>
+
+          <p className="mt-3 text-gray-600">
+            Put your frontend knowledge into practice with these interactive
+            demonstrations.
+          </p>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {[
+            {
+              title: "Shopping Cart",
+              description: "Product selection, quantity and cart management.",
+              path: "/shopping-cart",
+            },
+            {
+              title: "Checkout Flow",
+              description: "Customer information and payment process.",
+              path: "/checkout-flow",
+            },
+            {
+              title: "API Integration",
+              description: "HTTP requests and API response handling.",
+              path: "/api-integration",
+            },
+            {
+              title: "Form Handling",
+              description: "Controlled inputs and form validation.",
+              path: "/form-handling",
+            },
+            {
+              title: "Data Table",
+              description: "Search, sorting, filtering and pagination.",
+              path: "/data-table",
+            },
+            {
+              title: "Authentication",
+              description: "Login state and protected routes.",
+              path: "/authentication",
+            },
+            {
+              title: "File Upload",
+              description: "File selection, validation and preview.",
+              path: "/file-upload",
+            },
+            {
+              title: "Dashboard",
+              description: "Dynamic statistics and data visualization.",
+              path: "/dashboard",
+            },
+          ].map((feature) => (
+            <NavLink
+              key={feature.path}
+              to={feature.path}
+              className="group rounded-xl border border-gray-200 p-5 transition-colors hover:border-purple-300 hover:bg-purple-50/50"
+            >
+              <h3 className="font-semibold text-gray-900 group-hover:text-purple-700">
+                {feature.title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-gray-600">
+                {feature.description}
+              </p>
+
+              <span className="mt-4 inline-block text-sm font-medium text-purple-600">
+                Explore feature →
+              </span>
+            </NavLink>
+          ))}
+        </div>
+      </section>
+
+      {/* Getting Started */}
+      <section id="getting-started" className="mt-12 mb-10">
+        <h2 className="text-xl font-semibold text-gray-900">Getting Started</h2>
+        <p className="mt-3 text-gray-600">
+          Ready to explore? Follow these simple steps to get started with
+          Frontend Engineering Lab.
+        </p>
+        <div className="mt-6 space-y-5">
+          {[
+            {
+              step: "01",
+              title: "Choose a Feature",
+              description:
+                "Select one of the interactive features from the left sidebar or feature cards.",
+            },
+            {
+              step: "02",
+              title: "Explore the Demo",
+              description:
+                "Interact with the demo and experiment with different inputs and actions.",
+            },
+            {
+              step: "03",
+              title: "Read the Documentation",
+              description:
+                "Understand the implementation, data flow, and key concepts behind each feature.",
+            },
+            {
+              step: "04",
+              title: "Learn by Experimenting",
+              description:
+                "Modify values, test different scenarios, and observe how the application responds.",
+            },
+          ].map((item) => (
+            <div key={item.step} className="flex gap-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-purple-100 text-sm font-semibold text-purple-700">
+                {item.step}
+              </span>
+
+              <div>
+                <h3 className="font-semibold text-gray-900">{item.title}</h3>
+
+                <p className="mt-1 text-sm leading-6 text-gray-600">
+                  {item.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
