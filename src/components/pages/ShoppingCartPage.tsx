@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import keyboard from "../../assets/images/shopping-cart/keyboard.webp";
 import { useState } from "react";
+import Overview from "../features/shopping-cart/documentation/Overview";
 
 const tabs = [
   { id: "overview", label: "Overview", icon: BookOpenText },
@@ -25,7 +26,7 @@ const tabs = [
 ];
 
 function ProductCatalog() {
-  const [tabActive, setTabActive] = useState("Overview");
+  const [tabActive, setTabActive] = useState("overview");
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -297,11 +298,12 @@ function ProductCatalog() {
             })}
           </div>
           <div className="px-4 py-2 h-40">
-            <p className="font-bold text-md text-black">Overview</p>
+            {tabActive === "overview" && <Overview />}
+            {/* <p className="font-bold text-md text-black">Overview</p>
             <span className="text-sm font-normal text-gray-400">
               Lorem ipsum, dolor sit amet consectetur adipisicing elit.
               Molestias, officiis corporis laboriosam sapiente velit ipsa.
-            </span>
+            </span> */}
           </div>
         </section>
       </div>
