@@ -7,6 +7,10 @@ import {
   CreditCard,
   Play,
   FileCode,
+  BookOpenText,
+  ListChevronsUpDown,
+  CodeXml,
+  Workflow,
 } from "lucide-react";
 import keyboard from "../../assets/images/shopping-cart/keyboard.webp";
 
@@ -261,8 +265,30 @@ function ProductCatalog() {
           </div>
         </section>
 
-        {/* Shopping Cart */}
-        <section></section>
+        {/* Feature Detail */}
+        <section className="rounded-lg border border-gray-200">
+          <div className="flex gap-3 border-b border-gray-300">
+            <div className="flex items-center gap-2 px-4 py-2">
+              <BookOpenText size={16} /> Overview
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2">
+              <ListChevronsUpDown size={16} /> How it Works
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2">
+              <CodeXml size={16} /> Code Example
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2">
+              <Workflow size={16} /> Data Flow
+            </div>
+          </div>
+          <div className="px-4 py-2 h-40">
+            <p className="font-bold text-md text-black">Overview</p>
+            <span className="text-sm font-normal text-gray-400">
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
+              Molestias, officiis corporis laboriosam sapiente velit ipsa.
+            </span>
+          </div>
+        </section>
       </div>
     </div>
   );

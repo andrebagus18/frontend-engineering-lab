@@ -1,5 +1,5 @@
 import { navigationItems } from "../data/Navigation";
-import { ActivityIcon, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useLocation } from "react-router";
 
 function NavHeader() {
@@ -18,6 +18,18 @@ function NavHeader() {
       <p className="mt-2 max-w-3xl text-base text-gray-600">
         {activeTab?.desc}
       </p>
+      {activeTab?.stacks && (
+        <div className="flex gap-2 mt-2">
+          {activeTab?.stacks.map((stack) => (
+            <span
+              key={stack}
+              className="font-bold rounded-xl bg-blue-100 px-2.5 py-1 text-xs text-blue-600"
+            >
+              {stack}
+            </span>
+          ))}
+        </div>
+      )}
     </header>
   );
 }

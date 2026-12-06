@@ -53,7 +53,23 @@ export const navigationItems = [
     section: "Features",
     name: "Shopping Cart",
     path: "/shopping-cart",
+    desc: "Build a cart with product listing, quantity management, and price calculation.",
     icon: ShoppingCart,
+    sections: [
+      { id: "overview", title: "Overview" },
+      { id: "how-works", title: "How It Works" },
+      { id: "code-example", title: "Code Example" },
+      { id: "data-flow", title: "Data Flow" },
+      { id: "edge-cases", title: "Edge Cases" },
+    ],
+    concepts: [
+      "State management (useState)",
+      "Quantity & stock validation",
+      "Price calculation (reduce)",
+      "Component composition",
+      "Typescript type",
+    ],
+    stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {
     section: "Features",
