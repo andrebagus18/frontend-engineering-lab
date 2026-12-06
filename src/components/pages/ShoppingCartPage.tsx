@@ -11,6 +11,7 @@ import {
   ListChevronsUpDown,
   CodeXml,
   Workflow,
+  GraphRing,
 } from "lucide-react";
 import keyboard from "../../assets/images/shopping-cart/keyboard.webp";
 
@@ -21,7 +22,7 @@ function ProductCatalog() {
         {/* Page Header */}
         <NavHeader />
         <section>
-          <div className="flex items-center justify-start border border-gray-200 mb-2 rounded-lg">
+          <div className="flex items-center justify-start border border-gray-200 rounded-lg">
             <NavLink
               to="demo"
               className={({ isActive }) =>
@@ -44,8 +45,8 @@ function ProductCatalog() {
         </section>
 
         {/* Product Catalog */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
-          <div className="min-w-0 rounded-lg border border-gray-200 p-3">
+        <section className="mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
+          <div className="min-w-0 rounded-lg border border-gray-200 p-3 shadow-lg">
             <h2 className="font-bold text-xl mb-6">Product Catalog</h2>
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-lg border border-gray-200 p-2">
@@ -158,7 +159,7 @@ function ProductCatalog() {
               </div>
             </div>
           </div>
-          <div className="min-w-0 rounded-lg border border-gray-200 p-2 flex flex-col">
+          <div className="min-w-0 rounded-lg border border-gray-200 p-2 flex flex-col shadow-lg">
             <div className="flex p-3 items-center justify-between">
               <div className="flex items-center gap-2 font-bold">
                 <ShoppingCart size={18} /> Your Cart
@@ -266,19 +267,22 @@ function ProductCatalog() {
         </section>
 
         {/* Feature Detail */}
-        <section className="rounded-lg border border-gray-200">
+        <section className="mt-4 rounded-lg border border-gray-200">
           <div className="flex gap-3 border-b border-gray-300">
-            <div className="flex items-center gap-2 px-4 py-2">
+            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
               <BookOpenText size={16} /> Overview
             </div>
-            <div className="flex items-center gap-2 px-4 py-2">
+            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
               <ListChevronsUpDown size={16} /> How it Works
             </div>
-            <div className="flex items-center gap-2 px-4 py-2">
+            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
               <CodeXml size={16} /> Code Example
             </div>
-            <div className="flex items-center gap-2 px-4 py-2">
+            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
               <Workflow size={16} /> Data Flow
+            </div>
+            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
+              <GraphRing size={16} /> Edge Cases
             </div>
           </div>
           <div className="px-4 py-2 h-40">

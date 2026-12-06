@@ -23,7 +23,7 @@ function NavHeader() {
           {activeTab?.stacks.map((stack) => (
             <span
               key={stack}
-              className="font-bold rounded-xl bg-blue-100 px-2.5 py-1 text-xs text-blue-600"
+              className="font-semibold text-sm rounded-xl bg-blue-100 px-2.5 py-1 text-blue-600"
             >
               {stack}
             </span>
