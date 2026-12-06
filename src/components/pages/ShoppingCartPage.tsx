@@ -14,8 +14,19 @@ import {
   GraphRing,
 } from "lucide-react";
 import keyboard from "../../assets/images/shopping-cart/keyboard.webp";
+import { useState } from "react";
+
+const tabs = [
+  { id: "overview", label: "Overview", icon: BookOpenText },
+  { id: "how-works", label: "How it Works", icon: ListChevronsUpDown },
+  { id: "code-example", label: "Code Example", icon: CodeXml },
+  { id: "data-flow", label: "Data Flow", icon: Workflow },
+  { id: "edge-cases", label: "Edge Cases", icon: GraphRing },
+];
 
 function ProductCatalog() {
+  const [tabActive, setTabActive] = useState("Overview");
+
   return (
     <div className="mx-auto max-w-5xl">
       <div className="p-6 overflow-y-scroll h-150 scrollbar-none scroll-smooth scroll-pt-4 mb-10">
@@ -164,7 +175,7 @@ function ProductCatalog() {
               <div className="flex items-center gap-2 font-bold">
                 <ShoppingCart size={18} /> Your Cart
               </div>
-              <div className="bg-blue-300 rounded-lg px-2 py-1 text-sm font-bold text-blue-700">
+              <div className="bg-blue-100 rounded-lg px-2 py-1 text-sm font-bold text-blue-600">
                 3 items
               </div>
             </div>
@@ -269,21 +280,21 @@ function ProductCatalog() {
         {/* Feature Detail */}
         <section className="mt-4 rounded-lg border border-gray-200">
           <div className="flex gap-3 border-b border-gray-300">
-            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
-              <BookOpenText size={16} /> Overview
-            </div>
-            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
-              <ListChevronsUpDown size={16} /> How it Works
-            </div>
-            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
-              <CodeXml size={16} /> Code Example
-            </div>
-            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
-              <Workflow size={16} /> Data Flow
-            </div>
-            <div className="flex items-center font-semibold text-sm gap-2 px-4 py-2">
-              <GraphRing size={16} /> Edge Cases
-            </div>
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActiveTab = tabActive === tab.id;
+              return (
+                <button
+                  type="button"
+                  onClick={() => setTabActive(tab.id)}
+                  key={tab.id}
+                  id={tab.id}
+                  className={`flex items-center font-semibold text-sm gap-2 px-4 py-2 cursor-pointer ${isActiveTab ? "border-b-2 border-blue-600 text-blue-700" : "border-transparent text-gray-500 hover:text-blue-600"}`}
+                >
+                  <Icon size={16} /> {tab.label}
+                </button>
+              );
+            })}
           </div>
           <div className="px-4 py-2 h-40">
             <p className="font-bold text-md text-black">Overview</p>

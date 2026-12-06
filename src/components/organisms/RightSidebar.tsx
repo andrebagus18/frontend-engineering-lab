@@ -19,7 +19,7 @@ function RightSidebar({ sections, concepts }: RightSidebarProps) {
             <a
               key={section.id}
               href={`#${section.id}`}
-              className="block text-sm text-gray-900 transition-colors hover:text-purple-600"
+              className="block text-sm text-gray-900 transition-colors hover:text-blue-600"
             >
               {section.title}
             </a>
