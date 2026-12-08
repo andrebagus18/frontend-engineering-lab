@@ -5,17 +5,54 @@ import {
   CreditCard,
 } from "lucide-react";
 import keyboard from "../../../../assets/images/shopping-cart/keyboard.webp";
+import type { Product } from "../types/product.types";
 
-function ContentCart() {
+type ProductProps = {
+  products: Product[];
+  loading: boolean;
+  error: string | null;
+};
+
+function ContentCart({ products, loading, error }: ProductProps) {
+  if (loading) return <p>Loadinng...</p>;
+  if (error) return <p>{error}</p>;
+
   return (
     <section
       id="demo"
       className="mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3"
     >
-      <div className="min-w-0 rounded-lg border border-gray-200 p-3 shadow-lg">
+      <div className="min-w-0 h-120 overflow-y-scroll scrollbar-none rounded-lg border border-gray-200 p-3 shadow-lg">
         <h2 className="font-bold text-xl mb-6">Product Catalog</h2>
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-lg border border-gray-200 p-2">
+        <div className="grid grid-cols-3 gap-2 items-stretch">
+          {products.map((product) => (
+            <div
+              className="rounded-lg border border-gray-200 p-2 grid grid-rows-[100px_1fr_auto]"
+              key={product.id}
+            >
+              <div className="h-25 rounded-lg p-2 flex flex-col">
+                <img
+                  src={product.images[0]}
+                  alt={product.title}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div className="flex flex-1 flex-col">
+                <p className="text-xs font-bold">{product.title}</p>
+                <span className="text-xs text-gray-500">
+                  {product.category}
+                </span>
+                <span className="font-bold text-xs">$ {product.price}</span>
+                <span className="font-bold text-xs mb-2">
+                  Stock: {product.stock}
+                </span>
+                <button className="mt-auto w-full flex gap-1 items-center justify-center py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
+                  <ShoppingCart size={14} /> Add to Cart
+                </button>
+              </div>
+            </div>
+          ))}
+          {/* <div className="rounded-lg border border-gray-200 p-2">
             <div className="h-25 rounded-lg p-2">
               <img
                 src={keyboard}
@@ -104,25 +141,7 @@ function ContentCart() {
                 <ShoppingCart size={14} /> Add to Cart
               </button>
             </div>
-          </div>
-          <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
-          </div>
+          </div> */}
         </div>
       </div>
       <div className="min-w-0 rounded-lg border border-gray-200 p-2 flex flex-col shadow-lg">

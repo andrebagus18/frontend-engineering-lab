@@ -3,6 +3,7 @@ import { Play, FileCode } from "lucide-react";
 import { useState, useRef } from "react";
 import ContentCart from "../features/shopping-cart/components/ContentCart";
 import Documentation from "../features/shopping-cart/components/Documentation";
+import { useProducts } from "../features/shopping-cart/hooks/useProducts";
 
 const contentTabs = [
   { id: "demo", label: "Live Demo", icon: Play },
@@ -10,6 +11,7 @@ const contentTabs = [
 ];
 
 function ProductCatalog() {
+  const { products, loading, error } = useProducts();
   const [isActiveTab, setIsActiveTab] = useState("demo");
   const useDemo = useRef<HTMLDivElement>(null);
   const useDesc = useRef<HTMLDivElement>(null);
@@ -49,7 +51,7 @@ function ProductCatalog() {
 
         {/* Product Catalog */}
         <div ref={useDemo} className="mt-6">
-          <ContentCart />
+          <ContentCart products={products} loading={loading} error={error} />
         </div>
 
         {/* Feature Detail */}
