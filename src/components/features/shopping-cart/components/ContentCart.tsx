@@ -4,8 +4,8 @@ import {
   CircleExclamationPoint,
   CreditCard,
 } from "lucide-react";
-import keyboard from "../../../../assets/images/shopping-cart/keyboard.webp";
 import type { CartItem, Product } from "../types/product.types";
+import { formatUSD } from "../utils/helper";
 
 type ProductProps = {
   products: Product[];
@@ -16,6 +16,10 @@ type ProductProps = {
   increase: (product: Product) => void;
   decrease: (product: Product) => void;
   remove: (product: Product) => void;
+  totalCarts: number;
+  total: number;
+  shipping: number;
+  payment: number;
 };
 
 function ContentCart({
@@ -27,6 +31,10 @@ function ContentCart({
   increase,
   decrease,
   remove,
+  totalCarts,
+  total,
+  shipping,
+  payment,
 }: ProductProps) {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -85,7 +93,7 @@ function ContentCart({
             <ShoppingCart size={18} /> Your Cart
           </div>
           <div className="bg-blue-100 rounded-lg px-2 py-1 text-sm font-bold text-blue-600">
-            3 items
+            {totalCarts} items
           </div>
         </div>
         <div className="p-2 px-0 border-t border-gray-300">
@@ -143,9 +151,12 @@ function ContentCart({
         <div className="mt-auto border-t border-gray-300">
           <div className="p-1 gap-2 mt-2">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-black">Subtotal (3 Item)</span>
+              <span className="text-sm text-black">
+                Subtotal{" "}
+                <span className="font-semibold">({totalCarts} Items)</span>
+              </span>
               <span className="text-sm font-semibold text-black">
-                Rp 10.000
+                {formatUSD(total)}
               </span>
             </div>
             <div className="flex justify-between items-center">
@@ -153,12 +164,14 @@ function ContentCart({
                 Shipping{" "}
                 <CircleExclamationPoint size={16} className="text-gray-400" />
               </span>
-              <span className="text-sm font-semibold text-black">Rp 8.000</span>
+              <span className="text-sm font-semibold text-black">
+                {formatUSD(shipping)}
+              </span>
             </div>
             <div className="flex p-2 px-2 mt-2 rounded-lg items-center justify-between bg-purple-100">
               <span className="text-lg font-bold text-black">Total</span>
               <span className="font-bold text-lg text-purple-600">
-                Rp 18.000
+                {formatUSD(payment)}
               </span>
             </div>
           </div>

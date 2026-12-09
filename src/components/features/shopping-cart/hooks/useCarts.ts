@@ -53,11 +53,24 @@ export function useCarts() {
     });
   };
 
+  const totalCarts = carts.reduce((total, item) => total + item.quantity, 0);
+  const totalAmount = carts.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
+  let shipping = 0.08;
+  const totalShipping = shipping * totalAmount;
+  const payment = totalAmount - totalShipping;
+
   return {
     carts,
     addToCart,
     increase,
     decrease,
     remove,
+    totalCarts,
+    totalAmount,
+    totalShipping,
+    payment,
   };
 }

@@ -13,7 +13,17 @@ const contentTabs = [
 
 function ProductCatalog() {
   const { products, loading, error } = useProducts();
-  const { carts, addToCart, increase, decrease, remove } = useCarts();
+  const {
+    carts,
+    addToCart,
+    increase,
+    decrease,
+    remove,
+    totalCarts,
+    totalAmount,
+    totalShipping,
+    payment,
+  } = useCarts();
   const [isActiveTab, setIsActiveTab] = useState("demo");
   const useDemo = useRef<HTMLDivElement>(null);
   const useDesc = useRef<HTMLDivElement>(null);
@@ -62,6 +72,10 @@ function ProductCatalog() {
             increase={increase}
             decrease={decrease}
             remove={remove}
+            totalCarts={totalCarts}
+            total={totalAmount}
+            shipping={totalShipping}
+            payment={payment}
           />
         </div>
 
