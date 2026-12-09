@@ -9,6 +9,5 @@ export async function getProduct(): Promise<Product[]> {
   const response = await api.get<ProductRespose>(
     "/products/category/mobile-accessories",
   );
-  console.log("response:", response.data.products);
   return response.data.products;
 }

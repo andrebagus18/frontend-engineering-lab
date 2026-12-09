@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import ContentCart from "../features/shopping-cart/components/ContentCart";
 import Documentation from "../features/shopping-cart/components/Documentation";
 import { useProducts } from "../features/shopping-cart/hooks/useProducts";
+import { useCarts } from "../features/shopping-cart/hooks/useCarts";
 
 const contentTabs = [
   { id: "demo", label: "Live Demo", icon: Play },
@@ -12,6 +13,7 @@ const contentTabs = [
 
 function ProductCatalog() {
   const { products, loading, error } = useProducts();
+  const { carts, addToCart, increase, decrease, remove } = useCarts();
   const [isActiveTab, setIsActiveTab] = useState("demo");
   const useDemo = useRef<HTMLDivElement>(null);
   const useDesc = useRef<HTMLDivElement>(null);
@@ -51,7 +53,16 @@ function ProductCatalog() {
 
         {/* Product Catalog */}
         <div ref={useDemo} className="mt-6">
-          <ContentCart products={products} loading={loading} error={error} />
+          <ContentCart
+            products={products}
+            loading={loading}
+            error={error}
+            carts={carts}
+            addToCart={addToCart}
+            increase={increase}
+            decrease={decrease}
+            remove={remove}
+          />
         </div>
 
         {/* Feature Detail */}

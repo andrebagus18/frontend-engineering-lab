@@ -6,3 +6,7 @@ export type Product = {
   stock: number;
   images: string[];
 };
+
+export type CartItem = Product & {
+  quantity: number;
+};

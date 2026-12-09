@@ -5,16 +5,30 @@ import {
   CreditCard,
 } from "lucide-react";
 import keyboard from "../../../../assets/images/shopping-cart/keyboard.webp";
-import type { Product } from "../types/product.types";
+import type { CartItem, Product } from "../types/product.types";
 
 type ProductProps = {
   products: Product[];
   loading: boolean;
   error: string | null;
+  carts: CartItem[];
+  addToCart: (product: Product) => void;
+  increase: (product: Product) => void;
+  decrease: (product: Product) => void;
+  remove: (product: Product) => void;
 };
 
-function ContentCart({ products, loading, error }: ProductProps) {
-  if (loading) return <p>Loadinng...</p>;
+function ContentCart({
+  products,
+  loading,
+  error,
+  carts,
+  addToCart,
+  increase,
+  decrease,
+  remove,
+}: ProductProps) {
+  if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
   return (
@@ -22,127 +36,48 @@ function ContentCart({ products, loading, error }: ProductProps) {
       id="demo"
       className="mt-4 grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3"
     >
-      <div className="min-w-0 h-120 overflow-y-scroll scrollbar-none rounded-lg border border-gray-200 p-3 shadow-lg">
-        <h2 className="font-bold text-xl mb-6">Product Catalog</h2>
-        <div className="grid grid-cols-3 gap-2 items-stretch">
-          {products.map((product) => (
-            <div
-              className="rounded-lg border border-gray-200 p-2 grid grid-rows-[100px_1fr_auto]"
-              key={product.id}
-            >
-              <div className="h-25 rounded-lg p-2 flex flex-col">
-                <img
-                  src={product.images[0]}
-                  alt={product.title}
-                  className="h-full w-full object-contain"
-                />
+      <div className="min-w-0 rounded-lg border border-gray-200 p-3 shadow-lg">
+        <h2 className="font-bold text-xl mb-3 p-2 shadow-md shadow-gray-200">
+          Product Catalog
+        </h2>
+        {loading ? (
+          <div className="spinner">Loading</div>
+        ) : products.length > 0 ? (
+          <div className="grid grid-cols-3 gap-2 items-stretch h-120 overflow-y-scroll scrollbar-none">
+            {products.map((product) => (
+              <div
+                className="rounded-lg border border-gray-200 p-2 grid grid-rows-[100px_1fr_auto]"
+                key={product.id}
+              >
+                <div className="h-25 rounded-lg p-2 flex flex-col">
+                  <img
+                    src={product.images[0]}
+                    alt={product.title}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col">
+                  <p className="text-xs font-bold">{product.title}</p>
+                  <span className="text-xs text-gray-500">
+                    {product.category}
+                  </span>
+                  <span className="font-bold text-xs">$ {product.price}</span>
+                  <span className="font-bold text-xs mb-2">
+                    Stock: {product.stock}
+                  </span>
+                  <button
+                    onClick={() => addToCart(product)}
+                    className="mt-auto w-full flex gap-1 items-center justify-center py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer"
+                  >
+                    <ShoppingCart size={14} /> Add to Cart
+                  </button>
+                </div>
               </div>
-              <div className="flex flex-1 flex-col">
-                <p className="text-xs font-bold">{product.title}</p>
-                <span className="text-xs text-gray-500">
-                  {product.category}
-                </span>
-                <span className="font-bold text-xs">$ {product.price}</span>
-                <span className="font-bold text-xs mb-2">
-                  Stock: {product.stock}
-                </span>
-                <button className="mt-auto w-full flex gap-1 items-center justify-center py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                  <ShoppingCart size={14} /> Add to Cart
-                </button>
-              </div>
-            </div>
-          ))}
-          {/* <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
+            ))}
           </div>
-          <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
-          </div>
-          <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
-          </div>
-          <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
-          </div>
-          <div className="rounded-lg border border-gray-200 p-2">
-            <div className="h-25 rounded-lg p-2">
-              <img
-                src={keyboard}
-                alt="keyboard"
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <p className="text-xs font-bold">Mechanical Keyboard</p>
-              <span className="text-xs text-gray-400">Accessories</span>
-              <span className="font-bold text-xs">Rp. 5000</span>
-              <span className="font-bold text-xs">Stock: 5</span>
-              <button className="w-full flex gap-1 items-center justify-center mt-2 py-1 font-semibold bg-purple-600 text-white text-xs rounded-lg cursor-pointer">
-                <ShoppingCart size={14} /> Add to Cart
-              </button>
-            </div>
-          </div> */}
-        </div>
+        ) : (
+          <p className="text-sm italic text-red-500">Not found!</p>
+        )}
       </div>
       <div className="min-w-0 rounded-lg border border-gray-200 p-2 flex flex-col shadow-lg">
         <div className="flex p-3 items-center justify-between">
@@ -154,61 +89,56 @@ function ContentCart({ products, loading, error }: ProductProps) {
           </div>
         </div>
         <div className="p-2 px-0 border-t border-gray-300">
-          <div className="flex p-1 items-center justify-between">
-            <img
-              src={keyboard}
-              alt="keyboard"
-              className="w-10 h-10 object-contain"
-            />
-            <div className="flex flex-col">
-              <span className="text-xs font-bold text-black">
-                Mechanical Keyboard
-              </span>
-              <span className="text-xs text-gray-500 font-semibold">
-                Rp. 5000
-              </span>
+          {carts.length > 0 ? (
+            carts.map((cart) => (
+              <div
+                className="flex p-1 items-center justify-between"
+                key={cart.id}
+              >
+                <img
+                  src={cart.images[0]}
+                  alt={cart.title}
+                  className="w-10 h-10 object-contain"
+                />
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-black">
+                    {cart.title}
+                  </span>
+                  <span className="text-xs text-gray-500 font-semibold">
+                    $ {cart.price}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => decrease(cart)}
+                    className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer"
+                  >
+                    -
+                  </button>
+                  <span className="text-xs text-gray-700">{cart.quantity}</span>
+                  <button
+                    onClick={() => increase(cart)}
+                    className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer focus:outline-0"
+                  >
+                    +
+                  </button>
+                </div>
+                <div>
+                  <button
+                    onClick={() => remove(cart)}
+                    className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer focus:outline-0"
+                  >
+                    <Trash size={14} />
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="flex items-center justify-center mt-2">
+              <p className="text-sm font-mono italic">Cart is empty!</p>
             </div>
-            <div className="flex items-center gap-1">
-              <button className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer">
-                -
-              </button>
-              <span className="text-xs text-gray-700">1</span>
-              <button className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer">
-                +
-              </button>
-            </div>
-            <div>
-              <Trash size={14} />
-            </div>
-          </div>
+          )}
           <div className="border-t border-gray-200"></div>
-          <div className="flex p-1 items-center justify-between">
-            <img
-              src={keyboard}
-              alt="keyboard"
-              className="w-10 h-10 object-contain"
-            />
-            <div className="flex flex-col">
-              <span className="text-xs font-bold text-black">
-                Mechanical Keyboard
-              </span>
-              <span className="text-xs text-gray-500 font-semibold">
-                Rp. 5000
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              <button className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer">
-                -
-              </button>
-              <span className="text-xs text-gray-700">1</span>
-              <button className="rounded-full p-1 py-0 text-center bg-gray-100 cursor-pointer">
-                +
-              </button>
-            </div>
-            <div>
-              <Trash size={14} />
-            </div>
-          </div>
         </div>
         <div className="mt-auto border-t border-gray-300">
           <div className="p-1 gap-2 mt-2">
