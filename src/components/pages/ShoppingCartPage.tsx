@@ -5,6 +5,8 @@ import ContentCart from "../features/shopping-cart/components/ContentCart";
 import Documentation from "../features/shopping-cart/components/Documentation";
 import { useProducts } from "../features/shopping-cart/hooks/useProducts";
 import { useCarts } from "../features/shopping-cart/hooks/useCarts";
+import CheckoutModal from "../features/shopping-cart/components/CheckoutModal";
+import SuccessModal from "../features/shopping-cart/components/SuccessModal";
 
 const contentTabs = [
   { id: "demo", label: "Live Demo", icon: Play },
@@ -25,6 +27,8 @@ function ProductCatalog() {
     payment,
   } = useCarts();
   const [isActiveTab, setIsActiveTab] = useState("demo");
+  const [checkoutModal, setCheckoutModal] = useState(false);
+  const [successModal, setSuccessModal] = useState(false);
   const useDemo = useRef<HTMLDivElement>(null);
   const useDesc = useRef<HTMLDivElement>(null);
   const scrollClick = (id: string) => {
@@ -76,8 +80,25 @@ function ProductCatalog() {
             total={totalAmount}
             shipping={totalShipping}
             payment={payment}
+            onCheckout={() => setCheckoutModal(true)}
           />
         </div>
+
+        <CheckoutModal
+          carts={carts}
+          payment={payment}
+          checkoutModal={checkoutModal}
+          onClose={() => setCheckoutModal(false)}
+          onOpen={() => setSuccessModal(true)}
+        />
+
+        <SuccessModal
+          successModal={successModal}
+          onClose={() => {
+            setSuccessModal(false);
+            setCheckoutModal(false);
+          }}
+        />
 
         {/* Feature Detail */}
         <div ref={useDesc} className="mt-6">

@@ -20,6 +20,7 @@ type ProductProps = {
   total: number;
   shipping: number;
   payment: number;
+  onCheckout: () => void;
 };
 
 function ContentCart({
@@ -35,6 +36,7 @@ function ContentCart({
   total,
   shipping,
   payment,
+  onCheckout,
 }: ProductProps) {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -100,7 +102,7 @@ function ContentCart({
           {carts.length > 0 ? (
             carts.map((cart) => (
               <div
-                className="flex p-1 items-center justify-between"
+                className="flex p-1 items-center justify-between border-b border-gray-200"
                 key={cart.id}
               >
                 <img
@@ -146,7 +148,6 @@ function ContentCart({
               <p className="text-sm font-mono italic">Cart is empty!</p>
             </div>
           )}
-          <div className="border-t border-gray-200"></div>
         </div>
         <div className="mt-auto border-t border-gray-300">
           <div className="p-1 gap-2 mt-2">
@@ -176,11 +177,14 @@ function ContentCart({
             </div>
           </div>
           <div className="mt-2 flex flex-col gap-2">
-            <button className="w-full p-2 flex items-center justify-center font-bold text-white bg-purple-600 rounded-lg gap-1 text-sm">
+            <button
+              onClick={onCheckout}
+              className="w-full p-2 flex items-center justify-center font-bold text-white bg-purple-600 rounded-lg gap-1 text-sm cursor-pointer focus:outline-0"
+            >
               <CreditCard size={16} />
               Continue to Checkout &rarr;
             </button>
-            <button className="w-full p-2 flex items-center justify-center font-bold text-black text-sm gap-1 border border-gray-300 rounded-lg">
+            <button className="w-full p-2 flex items-center justify-center font-bold text-black text-sm gap-1 border border-gray-300 rounded-lg cursor-pointer focus:outline-0">
               <Trash size={16} />
               Clear Cart
             </button>
