@@ -39,7 +39,7 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section className="space-y-6">
+    <section id="how-works" className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">How It Works</h2>
         <p className="mt-2 text-sm text-gray-500">

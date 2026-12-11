@@ -2,7 +2,7 @@ import { CircleCheckBig } from "lucide-react";
 
 function Overview() {
   return (
-    <section className="space-y-2">
+    <section id="overview" className="space-y-2">
       <h2 className="text-xl font-semibold">Overview</h2>
       <span className="text-sm text-black">
         A shopping cart feature that allows users to browse products, add items

@@ -6,9 +6,16 @@ type RightSidebarProps = {
     title: string;
   }[];
   concepts: string[];
+  tabActive: string;
+  setTabActive: (tab: string) => void;
 };
 
-function RightSidebar({ sections, concepts }: RightSidebarProps) {
+function RightSidebar({
+  sections,
+  concepts,
+  tabActive,
+  setTabActive,
+}: RightSidebarProps) {
   return (
     <aside className="hidden w-60 shrink-0 border-l border-gray-200 px-3 py-8 xl:block">
       {/* On This Page */}
@@ -16,13 +23,13 @@ function RightSidebar({ sections, concepts }: RightSidebarProps) {
         <h3 className="text-sm font-semibold text-gray-900">On This Page</h3>
         <nav className="mt-2 space-y-2">
           {sections.map((section) => (
-            <a
+            <button
               key={section.id}
-              href={`#${section.id}`}
-              className="block text-sm text-gray-900 transition-colors hover:text-blue-600"
+              onClick={() => setTabActive(section.id)}
+              className="block text-sm text-gray-900 transition-colors hover:text-blue-600 cursor-pointer"
             >
               {section.title}
-            </a>
+            </button>
           ))}
         </nav>
       </div>

@@ -20,7 +20,7 @@ function CodeExample() {
 };`;
 
   return (
-    <section className="space-y-6">
+    <section id="code-example" className="space-y-6">
       <div>
         <h2 className="text-xl font-semibold">Code Examples</h2>
 

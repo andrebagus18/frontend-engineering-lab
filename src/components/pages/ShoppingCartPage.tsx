@@ -1,6 +1,7 @@
 import NavHeader from "../molecules/NavHeader";
 import { Play, FileCode } from "lucide-react";
 import { useState, useRef } from "react";
+import { useOutletContext } from "react-router";
 import ContentCart from "../features/shopping-cart/components/ContentCart";
 import Documentation from "../features/shopping-cart/components/Documentation";
 import { useProducts } from "../features/shopping-cart/hooks/useProducts";
@@ -14,6 +15,15 @@ const contentTabs = [
 ];
 
 function ProductCatalog() {
+  const { tabActive, setTabActive, sections } = useOutletContext<{
+    tabActive: string;
+    setTabActive: (tab: string) => void;
+    sections: {
+      id: string;
+      title: string;
+      icon: React.ElementType;
+    }[];
+  }>();
   const { products, loading, error } = useProducts();
   const {
     carts,
@@ -104,7 +114,11 @@ function ProductCatalog() {
 
         {/* Feature Detail */}
         <div ref={useDesc} className="mt-6">
-          <Documentation />
+          <Documentation
+            tabActive={tabActive}
+            setTabActive={setTabActive}
+            sections={sections}
+          />
         </div>
       </div>
     </div>

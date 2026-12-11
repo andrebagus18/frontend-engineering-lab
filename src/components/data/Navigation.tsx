@@ -9,6 +9,11 @@ import {
   LayoutDashboard,
   Info,
   Package,
+  BookOpenText,
+  ListChevronsUpDown,
+  CodeXml,
+  Workflow,
+  GraphRing,
 } from "lucide-react";
 
 export const navigationItems = [
@@ -56,11 +61,11 @@ export const navigationItems = [
     desc: "Build a cart with product listing, quantity management, and price calculation.",
     icon: ShoppingCart,
     sections: [
-      { id: "overview", title: "Overview" },
-      { id: "how-works", title: "How It Works" },
-      { id: "code-example", title: "Code Example" },
-      { id: "data-flow", title: "Data Flow" },
-      { id: "edge-cases", title: "Edge Cases" },
+      { id: "overview", title: "Overview", icon: BookOpenText },
+      { id: "how-works", title: "How It Works", icon: ListChevronsUpDown },
+      { id: "code-example", title: "Code Example", icon: CodeXml },
+      { id: "data-flow", title: "Data Flow", icon: Workflow },
+      { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
     ],
     concepts: [
       "State management (useState)",
