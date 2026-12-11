@@ -21,6 +21,7 @@ type ProductProps = {
   shipping: number;
   payment: number;
   onCheckout: () => void;
+  clearCart: () => void;
 };
 
 function ContentCart({
@@ -37,6 +38,7 @@ function ContentCart({
   shipping,
   payment,
   onCheckout,
+  clearCart,
 }: ProductProps) {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -161,7 +163,7 @@ function ContentCart({
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm text-black flex gap-2 items-center">
+              <span className="text-sm text-black flex gap-1 items-center">
                 Shipping{" "}
                 <CircleExclamationPoint size={16} className="text-gray-400" />
               </span>
@@ -184,7 +186,10 @@ function ContentCart({
               <CreditCard size={16} />
               Continue to Checkout &rarr;
             </button>
-            <button className="w-full p-2 flex items-center justify-center font-bold text-black text-sm gap-1 border border-gray-300 rounded-lg cursor-pointer focus:outline-0">
+            <button
+              onClick={clearCart}
+              className="w-full p-2 flex items-center justify-center font-bold text-black text-sm gap-1 border border-gray-300 rounded-lg cursor-pointer focus:outline-0"
+            >
               <Trash size={16} />
               Clear Cart
             </button>

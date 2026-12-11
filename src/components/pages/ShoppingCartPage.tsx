@@ -25,6 +25,7 @@ function ProductCatalog() {
     totalAmount,
     totalShipping,
     payment,
+    clearCart,
   } = useCarts();
   const [isActiveTab, setIsActiveTab] = useState("demo");
   const [checkoutModal, setCheckoutModal] = useState(false);
@@ -81,6 +82,7 @@ function ProductCatalog() {
             shipping={totalShipping}
             payment={payment}
             onCheckout={() => setCheckoutModal(true)}
+            clearCart={clearCart}
           />
         </div>
 
