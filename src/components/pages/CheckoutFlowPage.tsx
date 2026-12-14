@@ -1,34 +1,52 @@
 import { ArrowLeft } from "lucide-react";
+import { useOutletContext } from "react-router";
 import CheckoutSteps from "../features/checkout-flow/components/CheckoutSteps";
 import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
 import NavHeader from "../molecules/NavHeader";
+import Documentation from "../features/checkout-flow/components/Documentation";
 
 function CheckoutFlowPage() {
+  const { tabActive, setTabActive, sections } = useOutletContext<{
+    tabActive: string;
+    setTabActive: (tab: string) => void;
+    sections: {
+      id: string;
+      title: string;
+      icon: React.ElementType;
+    }[];
+  }>();
   return (
-    <div className="mx-auto w-full max-w-5xl p-6">
-      {/* Header */}
-      <div className="relative flex justify-between">
-        <NavHeader />
-        <button className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer">
-          <ArrowLeft size={16} />
-          Back to Shopping Cart
-        </button>
-      </div>
-      {/* Checkout Steps */}
-      {/* <CheckoutSteps /> */}
-      {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
-        {/* Left Column */}
-        <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
-          {/* Shipping Information */}
-          <ShippingForm />
-          {/* Payment Method */}
-          <PaymentMethod />
+    <div className="mx-auto w-full max-w-5xl">
+      <div className="p-6 overflow-y-scroll h-150 scrollbar-none scroll-smooth scroll-pt-4 mb-10">
+        {/* Header */}
+        <div className="relative flex justify-between">
+          <NavHeader />
+          <button className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer">
+            <ArrowLeft size={16} />
+            Back to Shopping Cart
+          </button>
         </div>
-        {/* Right Column: Order Summary */}
-        <OrderSummary />
+        {/* Checkout Steps */}
+        {/* <CheckoutSteps /> */}
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
+          {/* Left Column */}
+          <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
+            {/* Shipping Information */}
+            <ShippingForm />
+            {/* Payment Method */}
+            <PaymentMethod />
+          </div>
+          {/* Right Column: Order Summary */}
+          <OrderSummary />
+        </div>
+        <Documentation
+          tabActive={tabActive}
+          setTabActive={setTabActive}
+          sections={sections}
+        />
       </div>
     </div>
   );

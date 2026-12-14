@@ -82,6 +82,13 @@ export const navigationItems = [
     path: "/checkout-flow",
     desc: "Complete your order by providing the information below.",
     icon: CreditCard,
+    sections: [
+      { id: "overview", title: "Overview", icon: BookOpenText },
+      { id: "how-works", title: "How It Works", icon: ListChevronsUpDown },
+      { id: "code-example", title: "Code Example", icon: CodeXml },
+      { id: "data-flow", title: "Data Flow", icon: Workflow },
+      { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
+    ],
     stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {

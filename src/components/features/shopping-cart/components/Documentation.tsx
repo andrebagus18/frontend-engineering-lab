@@ -4,13 +4,6 @@ import DataFlow from "../../../features/shopping-cart/documentation/DataFlow";
 import EdgeCases from "../../../features/shopping-cart/documentation/EdgeCases";
 import CodeExample from "../../../features/shopping-cart/documentation/CodeExample";
 
-// const tabs = [
-//   { id: "overview", label: "Overview",  },
-//   { id: "how-works", label: "How it Works" },
-//   { id: "code-example", label: "Code Example" },
-//   { id: "data-flow", label: "Data Flow" },
-//   { id: "edge-cases", label: "Edge Cases" },
-// ];
 type DocumentationProps = {
   tabActive: string;
   setTabActive: (tab: string) => void;
