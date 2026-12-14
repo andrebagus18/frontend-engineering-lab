@@ -80,7 +80,9 @@ export const navigationItems = [
     section: "Features",
     name: "Checkout Flow",
     path: "/checkout-flow",
+    desc: "Complete your order by providing the information below.",
     icon: CreditCard,
+    stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {
     section: "Features",

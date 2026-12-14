@@ -7,35 +7,26 @@ import NavHeader from "../molecules/NavHeader";
 
 function CheckoutFlowPage() {
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 p-6">
+    <div className="mx-auto w-full max-w-5xl p-6">
       {/* Header */}
-      <NavHeader />
-      <div>
-        <button className="mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600">
+      <div className="relative flex justify-between">
+        <NavHeader />
+        <button className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer">
           <ArrowLeft size={16} />
           Back to Shopping Cart
         </button>
-
-        <h1 className="text-2xl font-bold text-gray-900">Checkout</h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Complete your order by providing the information below.
-        </p>
       </div>
-
       {/* Checkout Steps */}
-      <CheckoutSteps />
-
+      {/* <CheckoutSteps /> */}
       {/* Main Content */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
         {/* Left Column */}
-        <div className="space-y-6 lg:col-span-2">
+        <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
           {/* Shipping Information */}
           <ShippingForm />
-
           {/* Payment Method */}
           <PaymentMethod />
         </div>
-
         {/* Right Column: Order Summary */}
         <OrderSummary />
       </div>

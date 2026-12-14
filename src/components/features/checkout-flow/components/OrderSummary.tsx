@@ -7,7 +7,6 @@ function OrderSummary() {
         <ShoppingBag size={20} className="text-violet-600" />
         <h2 className="font-semibold text-gray-900">Order Summary</h2>
       </div>
-
       {/* Product Item - Temporary UI */}
       <div className="space-y-4">
         <div className="flex items-center gap-3">
