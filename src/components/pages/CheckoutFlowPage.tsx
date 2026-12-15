@@ -1,13 +1,22 @@
 import { ArrowLeft } from "lucide-react";
 import { useOutletContext } from "react-router";
-import CheckoutSteps from "../features/checkout-flow/components/CheckoutSteps";
+import { useState } from "react";
 import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
 import NavHeader from "../molecules/NavHeader";
 import Documentation from "../features/checkout-flow/components/Documentation";
+import type { Shipping } from "../features/checkout-flow/types/CHeckout.types";
 
 function CheckoutFlowPage() {
+  const [form, setForm] = useState<Shipping>({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    postalCode: "",
+  });
   const { tabActive, setTabActive, sections } = useOutletContext<{
     tabActive: string;
     setTabActive: (tab: string) => void;
@@ -35,7 +44,7 @@ function CheckoutFlowPage() {
           {/* Left Column */}
           <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
             {/* Shipping Information */}
-            <ShippingForm />
+            <ShippingForm form={form} setForm={setForm} />
             {/* Payment Method */}
             <PaymentMethod />
           </div>

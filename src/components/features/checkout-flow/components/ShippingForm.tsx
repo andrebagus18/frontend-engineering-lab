@@ -1,4 +1,9 @@
 import { Truck } from "lucide-react";
+import type { Shipping } from "../types/CHeckout.types";
+
+type ShippingProps = {
+  form: Shipping;
+};
 
 function ShippingForm() {
   return (
