@@ -1,6 +1,13 @@
 import { Wallet, CreditCard } from "lucide-react";
+import type { Dispatch, SetStateAction } from "react";
+import type { Payment } from "../types/checkout.types";
 
-function PaymentMethod() {
+type PaymentProps = {
+  paymentMethod: string;
+  setPaymentMethod: Dispatch<SetStateAction<Payment | "">>;
+};
+
+function PaymentMethod({ paymentMethod, setPaymentMethod }: PaymentProps) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-4">
       <div className="mb-4">
@@ -24,6 +31,8 @@ function PaymentMethod() {
             type="radio"
             name="paymentMethod"
             value="card"
+            checked={paymentMethod === "card"}
+            onChange={(e) => setPaymentMethod(e.target.value as Payment)}
             className="h-4 w-4 accent-blue-600 cursor-pointer"
           />
         </label>
@@ -41,6 +50,8 @@ function PaymentMethod() {
             type="radio"
             name="paymentMethod"
             value="wallet"
+            checked={paymentMethod === "wallet"}
+            onChange={(e) => setPaymentMethod(e.target.value as Payment)}
             className="h-4 w-4 accent-blue-600 cursor-pointer"
           />
         </label>

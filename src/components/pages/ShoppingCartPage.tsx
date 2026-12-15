@@ -33,7 +33,6 @@ function ProductCatalog() {
     remove,
     totalCarts,
     totalAmount,
-    totalShipping,
     payment,
     clearCart,
   } = useCarts();
@@ -89,7 +88,6 @@ function ProductCatalog() {
             remove={remove}
             totalCarts={totalCarts}
             total={totalAmount}
-            shipping={totalShipping}
             payment={payment}
             onCheckout={() => setCheckoutModal(true)}
             clearCart={clearCart}

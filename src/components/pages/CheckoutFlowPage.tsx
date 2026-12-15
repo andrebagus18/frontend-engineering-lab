@@ -6,7 +6,11 @@ import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
 import NavHeader from "../molecules/NavHeader";
 import Documentation from "../features/checkout-flow/components/Documentation";
-import type { Shipping } from "../features/checkout-flow/types/CHeckout.types";
+import type {
+  Payment,
+  Shipping,
+} from "../features/checkout-flow/types/checkout.types";
+import { useCarts } from "../features/shopping-cart/hooks/useCarts";
 
 function CheckoutFlowPage() {
   const [form, setForm] = useState<Shipping>({
@@ -17,6 +21,18 @@ function CheckoutFlowPage() {
     city: "",
     postalCode: "",
   });
+  const [paymentMethod, setPaymentMethod] = useState<Payment | "">("");
+  const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
+  const handleCheckout = () => {
+    console.log({
+      form,
+      paymentMethod,
+      carts,
+      totalAmount,
+      totalCarts,
+      payment,
+    });
+  };
   const { tabActive, setTabActive, sections } = useOutletContext<{
     tabActive: string;
     setTabActive: (tab: string) => void;
@@ -46,10 +62,20 @@ function CheckoutFlowPage() {
             {/* Shipping Information */}
             <ShippingForm form={form} setForm={setForm} />
             {/* Payment Method */}
-            <PaymentMethod />
+            <PaymentMethod
+              paymentMethod={paymentMethod}
+              setPaymentMethod={setPaymentMethod}
+            />
           </div>
           {/* Right Column: Order Summary */}
-          <OrderSummary />
+          <OrderSummary
+            carts={carts}
+            totalCarts={totalCarts}
+            totalAmount={totalAmount}
+            totalShipping={totalShipping}
+            payment={payment}
+            onCheckout={handleCheckout}
+          />
         </div>
         <Documentation
           tabActive={tabActive}

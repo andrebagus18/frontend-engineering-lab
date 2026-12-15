@@ -1,9 +1,4 @@
-import {
-  ShoppingCart,
-  Trash,
-  CircleExclamationPoint,
-  CreditCard,
-} from "lucide-react";
+import { ShoppingCart, Trash, CreditCard } from "lucide-react";
 import type { CartItem, Product } from "../types/product.types";
 import { formatUSD } from "../utils/helper";
 
@@ -18,7 +13,6 @@ type ProductProps = {
   remove: (product: Product) => void;
   totalCarts: number;
   total: number;
-  shipping: number;
   payment: number;
   onCheckout: () => void;
   clearCart: () => void;
@@ -35,7 +29,6 @@ function ContentCart({
   remove,
   totalCarts,
   total,
-  shipping,
   payment,
   onCheckout,
   clearCart,
@@ -162,7 +155,7 @@ function ContentCart({
                 {formatUSD(total)}
               </span>
             </div>
-            <div className="flex justify-between items-center">
+            {/* <div className="flex justify-between items-center">
               <span className="text-sm text-black flex gap-1 items-center">
                 Shipping{" "}
                 <CircleExclamationPoint size={16} className="text-gray-400" />
@@ -170,9 +163,11 @@ function ContentCart({
               <span className="text-sm font-semibold text-black">
                 {formatUSD(shipping)}
               </span>
-            </div>
+            </div> */}
             <div className="flex p-2 px-2 mt-2 rounded-lg items-center justify-between bg-purple-100">
-              <span className="text-lg font-bold text-black">Total</span>
+              <span className="text-lg font-bold text-black">
+                Total Payment
+              </span>
               <span className="font-bold text-lg text-purple-600">
                 {formatUSD(payment)}
               </span>

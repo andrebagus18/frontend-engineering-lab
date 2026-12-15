@@ -60,7 +60,7 @@ export function useCarts() {
   );
   let shipping = 0.08;
   const totalShipping = shipping * totalAmount;
-  const payment = totalAmount - totalShipping;
+  const payment = totalAmount + totalShipping;
   const clearCart = () => {
     setCarts([]);
   };
