@@ -6,9 +6,10 @@ type ShippingProps = {
   form: Shipping;
   setForm: Dispatch<SetStateAction<Shipping>>;
   errors: ShippingErrors;
+  setErrors: Dispatch<SetStateAction<ShippingErrors>>;
 };
 
-function ShippingForm({ form, setForm, errors }: ShippingProps) {
+function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-4 mb-3">
       <div className="mb-4 flex items-center gap-3">
@@ -29,9 +30,10 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <input
             type="text"
             value={form.name}
-            onChange={(e) =>
-              setForm((prev) => ({ ...prev, name: e.target.value }))
-            }
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, name: e.target.value }));
+              setErrors((prev) => ({ ...prev, name: "" }));
+            }}
             placeholder="Enter your full name"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
@@ -46,12 +48,13 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <input
             type="email"
             value={form.email}
-            onChange={(e) =>
+            onChange={(e) => {
               setForm((prev) => ({
                 ...prev,
                 email: e.target.value,
-              }))
-            }
+              }));
+              setErrors((prev) => ({ ...prev, email: "" }));
+            }}
             placeholder="Enter your email"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
@@ -68,12 +71,13 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <input
             type="tel"
             value={form.phone}
-            onChange={(e) =>
+            onChange={(e) => {
               setForm((prev) => ({
                 ...prev,
                 phone: e.target.value,
-              }))
-            }
+              }));
+              setErrors((prev) => ({ ...prev, phone: "" }));
+            }}
             placeholder="Enter your phone number"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
@@ -90,12 +94,13 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <textarea
             rows={3}
             value={form.address}
-            onChange={(e) =>
+            onChange={(e) => {
               setForm((prev) => ({
                 ...prev,
                 address: e.target.value,
-              }))
-            }
+              }));
+              setErrors((prev) => ({ ...prev, address: "" }));
+            }}
             placeholder="Enter your full address"
             className="w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
@@ -110,12 +115,13 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <input
             type="text"
             value={form.city}
-            onChange={(e) =>
+            onChange={(e) => {
               setForm((prev) => ({
                 ...prev,
                 city: e.target.value,
-              }))
-            }
+              }));
+              setErrors((prev) => ({ ...prev, city: "" }));
+            }}
             placeholder="Enter city"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
@@ -132,12 +138,16 @@ function ShippingForm({ form, setForm, errors }: ShippingProps) {
           <input
             type="text"
             value={form.postalCode}
-            onChange={(e) =>
+            onChange={(e) => {
               setForm((prev) => ({
                 ...prev,
                 postalCode: e.target.value,
-              }))
-            }
+              }));
+              setErrors((prev) => ({
+                ...prev,
+                postalCode: "",
+              }));
+            }}
             placeholder="Enter postal code"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />

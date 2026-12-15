@@ -8,6 +8,7 @@ import NavHeader from "../molecules/NavHeader";
 import Documentation from "../features/checkout-flow/components/Documentation";
 import type {
   Payment,
+  PaymentErrors,
   Shipping,
   ShippingErrors,
 } from "../features/checkout-flow/types/checkout.types";
@@ -25,6 +26,7 @@ function CheckoutFlowPage() {
   });
   const [errors, setErrors] = useState<ShippingErrors>({});
   const [paymentMethod, setPaymentMethod] = useState<Payment | "">("");
+  const [paymentErrors, setPaymentErrors] = useState<PaymentErrors>("");
   const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
   useEffect(() => {
     if (carts.length === 0) {
@@ -33,14 +35,20 @@ function CheckoutFlowPage() {
   }, [carts.length, navigate]);
   const handleCheckout = () => {
     const newErrors: ShippingErrors = {
-      name: "Full name is required",
-      email: "Invalid email",
-      phone: "Invalid phone number",
-      address: "Address is required",
-      city: "City is required",
-      postalCode: "Invalid number",
+      name: form.name.trim() ? "" : "Full name is required",
+      email: form.email.trim() ? "" : "Invalid email",
+      phone: form.phone.trim() ? "" : "Invalid phone number",
+      address: form.address.trim() ? "" : "Address is required",
+      city: form.city.trim() ? "" : "City is required",
+      postalCode: form.postalCode.trim() ? "" : "Invalid number",
     };
     setErrors(newErrors);
+
+    if (paymentMethod === "") {
+      setPaymentErrors("Please select a payment method");
+    } else {
+      setPaymentErrors("");
+    }
   };
   const { tabActive, setTabActive, sections } = useOutletContext<{
     tabActive: string;
@@ -69,11 +77,18 @@ function CheckoutFlowPage() {
           {/* Left Column */}
           <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
             {/* Shipping Information */}
-            <ShippingForm form={form} setForm={setForm} errors={errors} />
+            <ShippingForm
+              form={form}
+              setForm={setForm}
+              errors={errors}
+              setErrors={setErrors}
+            />
             {/* Payment Method */}
             <PaymentMethod
               paymentMethod={paymentMethod}
               setPaymentMethod={setPaymentMethod}
+              paymentErrors={paymentErrors}
+              setPaymentErrors={setPaymentErrors}
             />
           </div>
           {/* Right Column: Order Summary */}

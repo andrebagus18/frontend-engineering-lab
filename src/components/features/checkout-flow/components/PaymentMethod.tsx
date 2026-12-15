@@ -1,13 +1,20 @@
 import { Wallet, CreditCard } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
-import type { Payment } from "../types/checkout.types";
+import type { Payment, PaymentErrors } from "../types/checkout.types";
 
 type PaymentProps = {
   paymentMethod: string;
   setPaymentMethod: Dispatch<SetStateAction<Payment | "">>;
+  paymentErrors: string;
+  setPaymentErrors: Dispatch<SetStateAction<PaymentErrors>>;
 };
 
-function PaymentMethod({ paymentMethod, setPaymentMethod }: PaymentProps) {
+function PaymentMethod({
+  paymentMethod,
+  setPaymentMethod,
+  paymentErrors,
+  setPaymentErrors,
+}: PaymentProps) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-4">
       <div className="mb-4">
@@ -32,7 +39,10 @@ function PaymentMethod({ paymentMethod, setPaymentMethod }: PaymentProps) {
             name="paymentMethod"
             value="card"
             checked={paymentMethod === "card"}
-            onChange={(e) => setPaymentMethod(e.target.value as Payment)}
+            onChange={(e) => {
+              setPaymentMethod(e.target.value as Payment);
+              setPaymentErrors("");
+            }}
             className="h-4 w-4 accent-blue-600 cursor-pointer"
           />
         </label>
@@ -55,6 +65,11 @@ function PaymentMethod({ paymentMethod, setPaymentMethod }: PaymentProps) {
             className="h-4 w-4 accent-blue-600 cursor-pointer"
           />
         </label>
+        {paymentErrors && (
+          <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+            {paymentErrors}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -30,3 +30,5 @@ export type ShippingErrors = {
   city?: string;
   postalCode?: string;
 };
+
+export type PaymentErrors = string;
