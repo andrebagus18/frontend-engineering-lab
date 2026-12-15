@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
-import { useOutletContext } from "react-router";
-import { useState } from "react";
+import { useNavigate, useOutletContext } from "react-router";
+import { useEffect, useState } from "react";
 import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
@@ -9,10 +9,12 @@ import Documentation from "../features/checkout-flow/components/Documentation";
 import type {
   Payment,
   Shipping,
+  ShippingErrors,
 } from "../features/checkout-flow/types/checkout.types";
 import { useCarts } from "../features/shopping-cart/hooks/useCarts";
 
 function CheckoutFlowPage() {
+  const navigate = useNavigate();
   const [form, setForm] = useState<Shipping>({
     name: "",
     email: "",
@@ -21,17 +23,24 @@ function CheckoutFlowPage() {
     city: "",
     postalCode: "",
   });
+  const [errors, setErrors] = useState<ShippingErrors>({});
   const [paymentMethod, setPaymentMethod] = useState<Payment | "">("");
   const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
+  useEffect(() => {
+    if (carts.length === 0) {
+      navigate("/shopping-cart");
+    }
+  }, [carts.length, navigate]);
   const handleCheckout = () => {
-    console.log({
-      form,
-      paymentMethod,
-      carts,
-      totalAmount,
-      totalCarts,
-      payment,
-    });
+    const newErrors: ShippingErrors = {
+      name: "Full name is required",
+      email: "Invalid email",
+      phone: "Invalid phone number",
+      address: "Address is required",
+      city: "City is required",
+      postalCode: "Invalid number",
+    };
+    setErrors(newErrors);
   };
   const { tabActive, setTabActive, sections } = useOutletContext<{
     tabActive: string;
@@ -60,7 +69,7 @@ function CheckoutFlowPage() {
           {/* Left Column */}
           <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
             {/* Shipping Information */}
-            <ShippingForm form={form} setForm={setForm} />
+            <ShippingForm form={form} setForm={setForm} errors={errors} />
             {/* Payment Method */}
             <PaymentMethod
               paymentMethod={paymentMethod}

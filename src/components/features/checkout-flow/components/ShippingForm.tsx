@@ -1,13 +1,14 @@
 import { Truck } from "lucide-react";
-import type { Shipping } from "../types/checkout.types";
+import type { Shipping, ShippingErrors } from "../types/checkout.types";
 import type { Dispatch, SetStateAction } from "react";
 
 type ShippingProps = {
   form: Shipping;
   setForm: Dispatch<SetStateAction<Shipping>>;
+  errors: ShippingErrors;
 };
 
-function ShippingForm({ form, setForm }: ShippingProps) {
+function ShippingForm({ form, setForm, errors }: ShippingProps) {
   return (
     <section className="rounded-xl border border-gray-200 bg-white p-4 mb-3">
       <div className="mb-4 flex items-center gap-3">
@@ -34,6 +35,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter your full name"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.name && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.name}
+            </p>
+          )}
         </div>
         <div className="space-y-1">
           <label className="text-sm font-medium text-gray-700">Email</label>
@@ -49,6 +55,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter your email"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.email && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.email}
+            </p>
+          )}
         </div>
         <div className="space-y-1 sm:col-span-2">
           <label className="text-sm font-medium text-gray-700">
@@ -66,6 +77,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter your phone number"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.phone && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.phone}
+            </p>
+          )}
         </div>
         <div className="space-y-1 sm:col-span-2">
           <label className="text-sm font-medium text-gray-700">
@@ -83,6 +99,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter your full address"
             className="w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.address && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.address}
+            </p>
+          )}
         </div>
         <div className="space-y-1">
           <label className="text-sm font-medium text-gray-700">City</label>
@@ -98,6 +119,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter city"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.city && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.city}
+            </p>
+          )}
         </div>
         <div className="space-y-1">
           <label className="text-sm font-medium text-gray-700">
@@ -115,6 +141,11 @@ function ShippingForm({ form, setForm }: ShippingProps) {
             placeholder="Enter postal code"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
+          {errors.postalCode && (
+            <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
+              {errors.postalCode}
+            </p>
+          )}
         </div>
       </div>
     </section>

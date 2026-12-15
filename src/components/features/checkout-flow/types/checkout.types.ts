@@ -7,7 +7,7 @@ export type Shipping = {
   postalCode: string;
 };
 
-export type Payment = "card" | "Wallet";
+export type Payment = "card" | "wallet";
 
 export type CheckoutItem = {
   productId: number;
@@ -20,4 +20,13 @@ export type Checkout = {
   payment: Payment;
   checkoutItem: CheckoutItem[];
   totalAmount: number;
+};
+
+export type ShippingErrors = {
+  name?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  city?: string;
+  postalCode?: string;
 };

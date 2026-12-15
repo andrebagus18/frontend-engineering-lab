@@ -1,4 +1,4 @@
-import { ShoppingCart, Trash, CreditCard } from "lucide-react";
+import { ShoppingCart, Trash, CreditCard, ArrowRight } from "lucide-react";
 import type { CartItem, Product } from "../types/product.types";
 import { formatUSD } from "../utils/helper";
 
@@ -165,7 +165,7 @@ function ContentCart({
               </span>
             </div> */}
             <div className="flex p-2 px-2 mt-2 rounded-lg items-center justify-between bg-purple-100">
-              <span className="text-lg font-bold text-black">
+              <span className="text-lg font-semibold text-black">
                 Total Payment
               </span>
               <span className="font-bold text-lg text-purple-600">
@@ -179,7 +179,7 @@ function ContentCart({
               className="w-full p-2 flex items-center justify-center font-bold text-white bg-purple-600 rounded-lg gap-1 text-sm cursor-pointer focus:outline-0"
             >
               <CreditCard size={16} />
-              Continue to Checkout &rarr;
+              Continue to Checkout <ArrowRight size={18} />
             </button>
             <button
               onClick={clearCart}
