@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useOutletContext } from "react-router";
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useState } from "react";
 import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
@@ -36,7 +36,8 @@ function CheckoutFlowPage() {
   const [paymentErrors, setPaymentErrors] = useState<PaymentErrors>("");
   const [checkoutModal, setCheckoutModal] = useState(false);
   const [successModal, setSuccessModal] = useState(false);
-  const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
+  const { carts, totalCarts, totalAmount, totalShipping, payment, clearCart } =
+    useCarts();
   useEffect(() => {
     if (carts.length === 0) {
       navigate("/shopping-cart");
@@ -85,20 +86,16 @@ function CheckoutFlowPage() {
             Back to Shopping Cart
           </button>
         </div>
-        {/* Checkout Steps */}
-        {/* <CheckoutSteps /> */}
         {/* Main Content */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
           {/* Left Column */}
           <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
-            {/* Shipping Information */}
             <ShippingForm
               form={form}
               setForm={setForm}
               errors={errors}
               setErrors={setErrors}
             />
-            {/* Payment Method */}
             <PaymentMethod
               paymentMethod={paymentMethod}
               setPaymentMethod={setPaymentMethod}
@@ -106,7 +103,6 @@ function CheckoutFlowPage() {
               setPaymentErrors={setPaymentErrors}
             />
           </div>
-          {/* Right Column: Order Summary */}
           <OrderSummary
             carts={carts}
             totalCarts={totalCarts}
@@ -128,6 +124,7 @@ function CheckoutFlowPage() {
             onClose={() => {
               setSuccessModal(false);
               setCheckoutModal(false);
+              clearCart();
             }}
           />
         </div>

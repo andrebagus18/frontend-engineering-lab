@@ -1,10 +1,4 @@
-import {
-  ShieldCheck,
-  ArrowRight,
-  Package,
-  ShoppingBag,
-  CircleExclamationPoint,
-} from "lucide-react";
+import { ArrowRight, ShoppingBag, CircleExclamationPoint } from "lucide-react";
 import type { CartItem } from "../../shopping-cart/types/product.types";
 import { formatUSD } from "../../shopping-cart/utils/helper";
 
@@ -90,10 +84,6 @@ function OrderSummary({
           Checkout
           <ArrowRight size={18} />
         </button>
-        {/* <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
-        <ShieldCheck size={15} />
-        Secure checkout
-      </div> */}
       </div>
     </section>
   );

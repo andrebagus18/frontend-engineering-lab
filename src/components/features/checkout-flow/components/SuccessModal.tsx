@@ -30,7 +30,6 @@ function SuccessModal({ successModal, onClose }: SuccessModalProps) {
         <h2 className="mb-2 text-2xl font-bold text-gray-900">
           Payment Successful!
         </h2>
-
         <p className="mb-6 text-sm text-gray-500">
           Your order has been placed successfully. Thank you for your purchase!
         </p>
@@ -41,14 +40,14 @@ function SuccessModal({ successModal, onClose }: SuccessModalProps) {
             <span className="text-sm text-gray-500">Order ID</span>
             <span className="text-sm font-semibold">#ORD-20261209</span>
           </div>
-
           <div className="flex justify-between">
             <span className="text-sm text-gray-500">Payment Status</span>
-            <span className="text-sm font-semibold text-green-600">Paid</span>
+            <span className="text-sm font-semibold text-green-600">
+              Paid Success
+            </span>
           </div>
         </div>
 
-        {/* Action Button */}
         <button
           onClick={onClose}
           className="w-full rounded-lg bg-violet-600 py-3 font-semibold text-white transition hover:bg-violet-700 focus:outline-0 cursor-pointer"
