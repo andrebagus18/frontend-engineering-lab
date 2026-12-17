@@ -81,7 +81,10 @@ function CheckoutFlowPage() {
         {/* Header */}
         <div className="relative flex justify-between">
           <NavHeader />
-          <button className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer">
+          <button
+            onClick={() => navigate("/shopping-cart")}
+            className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer"
+          >
             <ArrowLeft size={16} />
             Back to Shopping Cart
           </button>

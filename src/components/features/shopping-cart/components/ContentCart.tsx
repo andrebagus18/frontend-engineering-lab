@@ -2,6 +2,7 @@ import { ShoppingCart, Trash, CreditCard, ArrowRight } from "lucide-react";
 import type { CartItem, Product } from "../types/product.types";
 import { formatUSD } from "../utils/helper";
 import { useNavigate } from "react-router";
+import { showAlert } from "../../../utils/alert";
 
 type ProductProps = {
   products: Product[];
@@ -33,6 +34,18 @@ function ContentCart({
   clearCart,
 }: ProductProps) {
   const navigate = useNavigate();
+  const handleChekout = () => {
+    if (carts.length === 0) {
+      showAlert({
+        icon: "warning",
+        title: "Your cart is empty",
+        text: "Please add items to your shopping list.",
+        confirmButtonText: "confirm",
+      });
+    } else {
+      navigate("/checkout-flow");
+    }
+  };
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
@@ -155,15 +168,6 @@ function ContentCart({
                 {formatUSD(total)}
               </span>
             </div>
-            {/* <div className="flex justify-between items-center">
-              <span className="text-sm text-black flex gap-1 items-center">
-                Shipping{" "}
-                <CircleExclamationPoint size={16} className="text-gray-400" />
-              </span>
-              <span className="text-sm font-semibold text-black">
-                {formatUSD(shipping)}
-              </span>
-            </div> */}
             <div className="flex p-2 px-2 mt-2 rounded-lg items-center justify-between bg-purple-100">
               <span className="text-lg font-semibold text-black">
                 Total Payment
@@ -175,7 +179,7 @@ function ContentCart({
           </div>
           <div className="mt-2 flex flex-col gap-2">
             <button
-              onClick={() => navigate("/checkout-flow")}
+              onClick={handleChekout}
               className="w-full p-2 flex items-center justify-center font-bold text-white bg-purple-600 rounded-lg gap-1 text-sm cursor-pointer focus:outline-0"
             >
               <CreditCard size={16} />
