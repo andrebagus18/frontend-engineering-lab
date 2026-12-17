@@ -1,69 +1,72 @@
-const edgeCases = [
-  {
-    scenario: "Empty Cart",
-    behavior: "Display an empty cart message when no products have been added.",
-  },
-  {
-    scenario: "Duplicate Product",
-    behavior: "Increase the quantity instead of adding another cart entry.",
-  },
-  {
-    scenario: "Out of Stock",
-    behavior: "Disable the Add to Cart button when stock is zero.",
-  },
-  {
-    scenario: "Maximum Stock",
-    behavior: "Prevent users from exceeding the available product stock.",
-  },
-  {
-    scenario: "Quantity Below One",
-    behavior:
-      "Prevent invalid quantities or remove the item when quantity reaches zero.",
-  },
-  {
-    scenario: "API Loading",
-    behavior: "Display a loading indicator while products are being retrieved.",
-  },
-  {
-    scenario: "API Error",
-    behavior: "Display an error message when the product request fails.",
-  },
-  {
-    scenario: "Remove Product",
-    behavior: "Remove the selected product from the cart.",
-  },
-];
-
 function EdgeCases() {
   return (
-    <section className="space-y-6">
+    <section id="edge-cases" className="space-y-6">
       <div>
-        <h2 className="text-xl font-semibold">Edge Cases</h2>
-        <p className="mt-2 text-sm text-gray-500">
-          Explore special scenarios and how the application should handle them.
+        <h3 className="text-xl font-bold text-gray-900">Edge Cases</h3>
+        <p className="mt-2 text-sm text-gray-600">
+          These scenarios cover unexpected conditions that may affect the
+          checkout process and user experience.
         </p>
       </div>
-
-      <div className="overflow-x-auto rounded-xl border border-gray-200">
-        <table className="w-full min-w-[500px] text-left text-sm">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-4 py-3 font-semibold">Scenario</th>
-              <th className="px-4 py-3 font-semibold">Expected Behavior</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {edgeCases.map((item) => (
-              <tr key={item.scenario} className="border-t border-gray-200">
-                <td className="px-4 py-4 font-medium">{item.scenario}</td>
-                <td className="px-4 py-4 leading-6 text-gray-500">
-                  {item.behavior}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="space-y-3">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
+          <h4 className="font-semibold text-rose-800">Empty Shopping Cart</h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Prevent checkout when no products are available in the cart.
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h4 className="font-semibold text-amber-800">
+            Missing Shipping Information
+          </h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Display validation messages for empty required fields.
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h4 className="font-semibold text-amber-800">
+            Invalid Email or Phone Number
+          </h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Reject values that do not match the required formats.
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h4 className="font-semibold text-amber-800">Invalid Postal Code</h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Reject non-numeric or incorrectly sized postal codes.
+          </p>
+        </div>
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <h4 className="font-semibold text-amber-800">
+            No Payment Method Selected
+          </h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Prevent checkout and show a warning message.
+          </p>
+        </div>
+        <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
+          <h4 className="font-semibold text-sky-800">
+            User Closes Order Modal
+          </h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Return to checkout without clearing the cart.
+          </p>
+        </div>
+        <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
+          <h4 className="font-semibold text-sky-800">
+            Multiple Checkout Clicks
+          </h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Prevent repeated actions or duplicate confirmation flows.
+          </p>
+        </div>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <h4 className="font-semibold text-emerald-800">Continue Shopping</h4>
+          <p className="mt-1 text-sm text-gray-600">
+            Clear cart data and navigate back to Shopping Cart after success.
+          </p>
+        </div>
       </div>
     </section>
   );
