@@ -9,6 +9,11 @@ import {
   LayoutDashboard,
   Info,
   Package,
+  BookOpenText,
+  ListChevronsUpDown,
+  CodeXml,
+  Workflow,
+  GraphRing,
 } from "lucide-react";
 
 export const navigationItems = [
@@ -53,13 +58,38 @@ export const navigationItems = [
     section: "Features",
     name: "Shopping Cart",
     path: "/shopping-cart",
+    desc: "Build a cart with product listing, quantity management, and price calculation.",
     icon: ShoppingCart,
+    sections: [
+      { id: "overview", title: "Overview", icon: BookOpenText },
+      { id: "how-works", title: "How It Works", icon: ListChevronsUpDown },
+      { id: "code-example", title: "Code Example", icon: CodeXml },
+      { id: "data-flow", title: "Data Flow", icon: Workflow },
+      { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
+    ],
+    concepts: [
+      "State management (useState)",
+      "Quantity & stock validation",
+      "Price calculation (reduce)",
+      "Component composition",
+      "Typescript type",
+    ],
+    stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {
     section: "Features",
     name: "Checkout Flow",
     path: "/checkout-flow",
+    desc: "Complete your order by providing the information below.",
     icon: CreditCard,
+    sections: [
+      { id: "overview", title: "Overview", icon: BookOpenText },
+      { id: "how-works", title: "How It Works", icon: ListChevronsUpDown },
+      { id: "code-example", title: "Code Example", icon: CodeXml },
+      { id: "data-flow", title: "Data Flow", icon: Workflow },
+      { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
+    ],
+    stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {
     section: "Features",

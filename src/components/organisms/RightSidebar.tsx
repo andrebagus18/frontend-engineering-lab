@@ -1,40 +1,49 @@
+import { CircleCheck } from "lucide-react";
+
 type RightSidebarProps = {
   sections: {
     id: string;
     title: string;
   }[];
   concepts: string[];
+  tabActive: string;
+  setTabActive: (tab: string) => void;
 };
 
-function RightSidebar({ sections, concepts }: RightSidebarProps) {
+function RightSidebar({
+  sections,
+  concepts,
+  tabActive,
+  setTabActive,
+}: RightSidebarProps) {
   return (
-    <aside className="hidden w-60 shrink-0 border-l border-gray-200 px-5 py-8 xl:block">
+    <aside className="hidden w-60 shrink-0 border-l border-gray-200 px-3 py-8 xl:block">
       {/* On This Page */}
       <div>
         <h3 className="text-sm font-semibold text-gray-900">On This Page</h3>
-        <nav className="mt-4 space-y-3">
+        <nav className="mt-2 space-y-2">
           {sections.map((section) => (
-            <a
+            <button
               key={section.id}
-              href={`#${section.id}`}
-              className="block text-sm text-gray-500 transition-colors hover:text-purple-600"
+              onClick={() => setTabActive(section.id)}
+              className="block text-sm text-gray-900 transition-colors hover:text-blue-600 cursor-pointer"
             >
               {section.title}
-            </a>
+            </button>
           ))}
         </nav>
       </div>
 
       {/* Key Concepts */}
-      <div className="mt-10">
+      <div className="mt-6">
         <h3 className="text-sm font-semibold text-gray-900">Key Concepts</h3>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-col gap-2">
           {concepts.map((concept) => (
             <span
               key={concept}
-              className="rounded-md bg-gray-100 px-2.5 py-1 text-xs text-gray-600"
+              className="text-sm flex items-center gap-2 text-gray-900"
             >
-              {concept}
+              <CircleCheck size={14} className="text-green-500" /> {concept}
             </span>
           ))}
         </div>

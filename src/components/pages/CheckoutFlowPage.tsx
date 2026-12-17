@@ -1,0 +1,114 @@
+import { ArrowLeft } from "lucide-react";
+import { useNavigate, useOutletContext } from "react-router";
+import { useEffect, useState } from "react";
+import ShippingForm from "../features/checkout-flow/components/ShippingForm";
+import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
+import OrderSummary from "../features/checkout-flow/components/OrderSummary";
+import NavHeader from "../molecules/NavHeader";
+import Documentation from "../features/checkout-flow/components/Documentation";
+import type {
+  Payment,
+  PaymentErrors,
+  Shipping,
+  ShippingErrors,
+} from "../features/checkout-flow/types/checkout.types";
+import { useCarts } from "../features/shopping-cart/hooks/useCarts";
+
+function CheckoutFlowPage() {
+  const navigate = useNavigate();
+  const [form, setForm] = useState<Shipping>({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    postalCode: "",
+  });
+  const [errors, setErrors] = useState<ShippingErrors>({});
+  const [paymentMethod, setPaymentMethod] = useState<Payment | "">("");
+  const [paymentErrors, setPaymentErrors] = useState<PaymentErrors>("");
+  const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
+  useEffect(() => {
+    if (carts.length === 0) {
+      navigate("/shopping-cart");
+    }
+  }, [carts.length, navigate]);
+  const handleCheckout = () => {
+    const newErrors: ShippingErrors = {
+      name: form.name.trim() ? "" : "Full name is required",
+      email: form.email.trim() ? "" : "Invalid email",
+      phone: form.phone.trim() ? "" : "Invalid phone number",
+      address: form.address.trim() ? "" : "Address is required",
+      city: form.city.trim() ? "" : "City is required",
+      postalCode: form.postalCode.trim() ? "" : "Invalid number",
+    };
+    setErrors(newErrors);
+
+    if (paymentMethod === "") {
+      setPaymentErrors("Please select a payment method");
+    } else {
+      setPaymentErrors("");
+    }
+  };
+  const { tabActive, setTabActive, sections } = useOutletContext<{
+    tabActive: string;
+    setTabActive: (tab: string) => void;
+    sections: {
+      id: string;
+      title: string;
+      icon: React.ElementType;
+    }[];
+  }>();
+  return (
+    <div className="mx-auto w-full max-w-5xl">
+      <div className="p-6 overflow-y-scroll h-150 scrollbar-none scroll-smooth scroll-pt-4 mb-10">
+        {/* Header */}
+        <div className="relative flex justify-between">
+          <NavHeader />
+          <button className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer">
+            <ArrowLeft size={16} />
+            Back to Shopping Cart
+          </button>
+        </div>
+        {/* Checkout Steps */}
+        {/* <CheckoutSteps /> */}
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
+          {/* Left Column */}
+          <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
+            {/* Shipping Information */}
+            <ShippingForm
+              form={form}
+              setForm={setForm}
+              errors={errors}
+              setErrors={setErrors}
+            />
+            {/* Payment Method */}
+            <PaymentMethod
+              paymentMethod={paymentMethod}
+              setPaymentMethod={setPaymentMethod}
+              paymentErrors={paymentErrors}
+              setPaymentErrors={setPaymentErrors}
+            />
+          </div>
+          {/* Right Column: Order Summary */}
+          <OrderSummary
+            carts={carts}
+            totalCarts={totalCarts}
+            totalAmount={totalAmount}
+            totalShipping={totalShipping}
+            payment={payment}
+            onCheckout={handleCheckout}
+          />
+        </div>
+        <Documentation
+          tabActive={tabActive}
+          setTabActive={setTabActive}
+          sections={sections}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default CheckoutFlowPage;

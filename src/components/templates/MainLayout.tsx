@@ -4,8 +4,10 @@ import Sidebar from "../organisms/Sidebar";
 import RightSidebar from "../organisms/RightSidebar";
 import { navigationItems } from "../data/Navigation";
 import { useLocation } from "react-router";
+import { useState } from "react";
 
 function MainLayout() {
+  const [tabActive, setTabActive] = useState("overview");
   const { pathname } = useLocation();
   const currentPage = navigationItems.find((item) => item.path === pathname);
   return (
@@ -14,11 +16,19 @@ function MainLayout() {
       <div className="flex">
         <Sidebar />
         <main className="flex-1">
-          <Outlet />
+          <Outlet
+            context={{
+              tabActive,
+              setTabActive,
+              sections: currentPage?.sections ?? [],
+            }}
+          />
         </main>
         <RightSidebar
           sections={currentPage?.sections ?? []}
           concepts={currentPage?.concepts ?? []}
+          tabActive={tabActive}
+          setTabActive={setTabActive}
         />
       </div>
     </>

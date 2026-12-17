@@ -3,6 +3,8 @@ import MainLayout from "./components/templates/MainLayout";
 import HomePage from "./components/pages/HomePage";
 import IntroductionPage from "./components/pages/IntroductingPage";
 import ProjectOverviewPage from "./components/pages/ProjectOverviewPage";
+import ProductCatalog from "./components/pages/ShoppingCartPage";
+import CheckoutFlow from "./components/pages/CheckoutFlowPage";
 
 function App() {
   return (
@@ -13,6 +15,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/introduction" element={<IntroductionPage />} />
             <Route path="/project-overview" element={<ProjectOverviewPage />} />
+            <Route path="/shopping-cart" element={<ProductCatalog />} />
+            <Route path="/checkout-flow" element={<CheckoutFlow />} />
           </Route>
         </Routes>
       </BrowserRouter>
