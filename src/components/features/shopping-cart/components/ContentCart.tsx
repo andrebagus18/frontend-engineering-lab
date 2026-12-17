@@ -1,6 +1,7 @@
 import { ShoppingCart, Trash, CreditCard, ArrowRight } from "lucide-react";
 import type { CartItem, Product } from "../types/product.types";
 import { formatUSD } from "../utils/helper";
+import { useNavigate } from "react-router";
 
 type ProductProps = {
   products: Product[];
@@ -14,7 +15,6 @@ type ProductProps = {
   totalCarts: number;
   total: number;
   payment: number;
-  onCheckout: () => void;
   clearCart: () => void;
 };
 
@@ -30,9 +30,9 @@ function ContentCart({
   totalCarts,
   total,
   payment,
-  onCheckout,
   clearCart,
 }: ProductProps) {
+  const navigate = useNavigate();
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
@@ -175,7 +175,7 @@ function ContentCart({
           </div>
           <div className="mt-2 flex flex-col gap-2">
             <button
-              onClick={onCheckout}
+              onClick={() => navigate("/checkout-flow")}
               className="w-full p-2 flex items-center justify-center font-bold text-white bg-purple-600 rounded-lg gap-1 text-sm cursor-pointer focus:outline-0"
             >
               <CreditCard size={16} />

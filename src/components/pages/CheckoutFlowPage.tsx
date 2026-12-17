@@ -1,6 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useOutletContext } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
@@ -13,6 +13,13 @@ import type {
   ShippingErrors,
 } from "../features/checkout-flow/types/checkout.types";
 import { useCarts } from "../features/shopping-cart/hooks/useCarts";
+import CheckoutModal from "../features/checkout-flow/components/CheckoutModal";
+import SuccessModal from "../features/checkout-flow/components/SuccessModal";
+import {
+  isValidEmail,
+  isValidPostalCode,
+} from "../features/checkout-flow/utils/helper";
+import { isValidPhoneNumber } from "libphonenumber-js";
 
 function CheckoutFlowPage() {
   const navigate = useNavigate();
@@ -27,6 +34,8 @@ function CheckoutFlowPage() {
   const [errors, setErrors] = useState<ShippingErrors>({});
   const [paymentMethod, setPaymentMethod] = useState<Payment | "">("");
   const [paymentErrors, setPaymentErrors] = useState<PaymentErrors>("");
+  const [checkoutModal, setCheckoutModal] = useState(false);
+  const [successModal, setSuccessModal] = useState(false);
   const { carts, totalCarts, totalAmount, totalShipping, payment } = useCarts();
   useEffect(() => {
     if (carts.length === 0) {
@@ -36,19 +45,25 @@ function CheckoutFlowPage() {
   const handleCheckout = () => {
     const newErrors: ShippingErrors = {
       name: form.name.trim() ? "" : "Full name is required",
-      email: form.email.trim() ? "" : "Invalid email",
-      phone: form.phone.trim() ? "" : "Invalid phone number",
+      email: isValidEmail(form.email) ? "" : "Invalid email",
+      phone: isValidPhoneNumber(form.phone) ? "" : "Invalid phone number",
       address: form.address.trim() ? "" : "Address is required",
       city: form.city.trim() ? "" : "City is required",
-      postalCode: form.postalCode.trim() ? "" : "Invalid number",
+      postalCode: isValidPostalCode(form.postalCode)
+        ? ""
+        : "Invalid postal code",
     };
     setErrors(newErrors);
-
+    const hasErrors = Object.values(newErrors).some((error) => error !== "");
+    if (hasErrors) {
+      return;
+    }
     if (paymentMethod === "") {
       setPaymentErrors("Please select a payment method");
     } else {
       setPaymentErrors("");
     }
+    setCheckoutModal(true);
   };
   const { tabActive, setTabActive, sections } = useOutletContext<{
     tabActive: string;
@@ -99,6 +114,21 @@ function CheckoutFlowPage() {
             totalShipping={totalShipping}
             payment={payment}
             onCheckout={handleCheckout}
+          />
+
+          <CheckoutModal
+            carts={carts}
+            payment={payment}
+            checkoutModal={checkoutModal}
+            onClose={() => setCheckoutModal(false)}
+            onOpen={() => setSuccessModal(true)}
+          />
+          <SuccessModal
+            successModal={successModal}
+            onClose={() => {
+              setSuccessModal(false);
+              setCheckoutModal(false);
+            }}
           />
         </div>
         <Documentation

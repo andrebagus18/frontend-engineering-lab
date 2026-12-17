@@ -1,6 +1,6 @@
 import { CircleX, X } from "lucide-react";
-import type { CartItem } from "../types/product.types";
-import { formatUSD } from "../utils/helper";
+import type { CartItem } from "../../shopping-cart/types/product.types";
+import { formatUSD } from "../../shopping-cart/utils/helper";
 
 type CheckoutModalProps = {
   carts: CartItem[];

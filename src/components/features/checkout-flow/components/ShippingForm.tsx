@@ -1,6 +1,7 @@
 import { Truck } from "lucide-react";
 import type { Shipping, ShippingErrors } from "../types/checkout.types";
 import type { Dispatch, SetStateAction } from "react";
+import { usePhoneInput } from "../utils/helper";
 
 type ShippingProps = {
   form: Shipping;
@@ -55,7 +56,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               }));
               setErrors((prev) => ({ ...prev, email: "" }));
             }}
-            placeholder="Enter your email"
+            placeholder="name@gmail.com"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
           />
           {errors.email && (
@@ -72,11 +73,17 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
             type="tel"
             value={form.phone}
             onChange={(e) => {
-              setForm((prev) => ({
-                ...prev,
-                phone: e.target.value,
-              }));
-              setErrors((prev) => ({ ...prev, phone: "" }));
+              const cleanPhone = usePhoneInput(e.target.value);
+              if (cleanPhone !== null) {
+                setForm((prev) => ({
+                  ...prev,
+                  phone: cleanPhone,
+                }));
+                setErrors((prev) => ({
+                  ...prev,
+                  phone: "",
+                }));
+              }
             }}
             placeholder="Enter your phone number"
             className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
