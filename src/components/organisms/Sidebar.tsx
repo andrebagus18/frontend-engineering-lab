@@ -13,7 +13,7 @@ function Sidebar() {
   return (
     <aside className="w-64 border-r border-gray-300 shrink-0 px-4 py-6">
       <section>
-        <h2 className="mb-2 px-3 text-sm font-bold uppercase tracking-wide">
+        <h2 className="mb-2 px-3 text-sm font-bold uppercase tracking-wide text-white">
           Getting Started
         </h2>
         <nav className="flex flex-col gap-1 ml-4">
@@ -24,7 +24,7 @@ function Sidebar() {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-purple-100 text-purple-700 font-semibold" : "text-gray-700 hover:bg-gray-100"}`
+                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500/50 text-blue-500 font-semibold" : "text-slate-500 hover:bg-blue-900"}`
                 }
               >
                 <Icon size={18} />
@@ -38,7 +38,7 @@ function Sidebar() {
       <div className="border-t border-gray-300 my-6"></div>
 
       <section>
-        <h2 className="mb-2 px-3 text-sm font-bold tracking-wide">
+        <h2 className="mb-2 px-3 text-sm font-bold tracking-wide text-white">
           FEATURES (Interactive Lab)
         </h2>
         <nav className="flex flex-col gap-1 ml-4">
@@ -49,7 +49,7 @@ function Sidebar() {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-purple-100 text-purple-700 font-semibold" : "text-gray-700 hover:bg-gray-100"}`
+                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500/50 text-blue-500 font-semibold" : "text-slate-500 hover:bg-blue-900"}`
                 }
               >
                 <Icon size={18} />

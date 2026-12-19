@@ -8,14 +8,14 @@ function NavHeader() {
 
   return (
     <header className="mb-6">
-      <span className="flex items-center text-md font-semibold tracking-wider text-gray-400">
+      <span className="flex items-center text-md font-semibold tracking-wider text-slate-500">
         {activeTab?.section} <ChevronRight size={18} className="mx-2" />{" "}
-        <span className="text-purple-600">{activeTab?.name}</span>
+        <span className="text-blue-500">{activeTab?.name}</span>
       </span>
-      <h1 className="mt-3 text-2xl font-bold tracking-tight text-gray-900">
+      <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
         {activeTab?.name}
       </h1>
-      <p className="mt-2 max-w-3xl text-base text-gray-600">
+      <p className="mt-2 max-w-3xl text-base text-slate-500">
         {activeTab?.desc}
       </p>
       {activeTab?.stacks && (

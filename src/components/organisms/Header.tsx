@@ -8,12 +8,14 @@ function Header() {
         <div className="bg-blue-500 text-white p-2 rounded-lg w-8 items-center justify-center">
           <span className="font-bold">FL</span>
         </div>
-        <span className="font-bold text-xl">Frontend Engineering Lab</span>
+        <span className="font-bold text-xl text-blue-500">
+          Frontend Engineering Lab
+        </span>
       </div>
 
       <div className="flex items-center justify-center gap-4">
-        <span className="font-semibold">Guide</span>
-        <span className="font-semibold">Features</span>
+        <span className="font-semibold text-white">Guide</span>
+        <span className="font-semibold text-white">Features</span>
         {/* <span className="font-semibold">Resources</span> */}
       </div>
 
@@ -32,7 +34,11 @@ function Header() {
           target="blank"
           className="w-5"
         >
-          <img src={GithubLogo} alt="logoGithub" className="w-5" />
+          <img
+            src={GithubLogo}
+            alt="logoGithub"
+            className="w-5 hover:text-white"
+          />
         </a>
         <button type="button">
           <Sun size={20} />

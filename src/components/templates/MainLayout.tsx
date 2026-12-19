@@ -14,25 +14,27 @@ function MainLayout() {
   const contentCode = contentCodeExample.find((item) => item.path === pathname);
   return (
     <>
-      <Header />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1">
-          <Outlet
-            context={{
-              tabActive,
-              setTabActive,
-              sections: currentPage?.sections ?? [],
-              sectionCode: contentCode?.sectionCode ?? [],
-            }}
+      <div className="bg-slate-950">
+        <Header />
+        <div className="flex">
+          <Sidebar />
+          <main className="flex-1">
+            <Outlet
+              context={{
+                tabActive,
+                setTabActive,
+                sections: currentPage?.sections ?? [],
+                sectionCode: contentCode?.sectionCode ?? [],
+              }}
+            />
+          </main>
+          <RightSidebar
+            sections={currentPage?.sections ?? []}
+            concepts={currentPage?.concepts ?? []}
+            tabActive={tabActive}
+            setTabActive={setTabActive}
           />
-        </main>
-        <RightSidebar
-          sections={currentPage?.sections ?? []}
-          concepts={currentPage?.concepts ?? []}
-          tabActive={tabActive}
-          setTabActive={setTabActive}
-        />
+        </div>
       </div>
     </>
   );
