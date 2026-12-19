@@ -5,11 +5,13 @@ import RightSidebar from "../organisms/RightSidebar";
 import { navigationItems } from "../data/Navigation";
 import { useLocation } from "react-router";
 import { useState } from "react";
+import { contentCodeExample } from "../data/ContentCodeExample";
 
 function MainLayout() {
   const [tabActive, setTabActive] = useState("overview");
   const { pathname } = useLocation();
   const currentPage = navigationItems.find((item) => item.path === pathname);
+  const contentCode = contentCodeExample.find((item) => item.path === pathname);
   return (
     <>
       <Header />
@@ -21,6 +23,7 @@ function MainLayout() {
               tabActive,
               setTabActive,
               sections: currentPage?.sections ?? [],
+              sectionCode: contentCode?.sectionCode ?? [],
             }}
           />
         </main>

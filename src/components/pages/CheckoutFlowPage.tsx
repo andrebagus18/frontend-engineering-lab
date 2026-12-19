@@ -66,13 +66,21 @@ function CheckoutFlowPage() {
     }
     setCheckoutModal(true);
   };
-  const { tabActive, setTabActive, sections } = useOutletContext<{
+  const handleContinueShopping = () => {
+    (clearCart(), navigate("/shopping-cart"));
+  };
+  const { tabActive, setTabActive, sections, sectionCode } = useOutletContext<{
     tabActive: string;
     setTabActive: (tab: string) => void;
     sections: {
       id: string;
       title: string;
       icon: React.ElementType;
+    }[];
+    sectionCode: {
+      title: string;
+      description: string;
+      code: string;
     }[];
   }>();
   return (
@@ -127,7 +135,7 @@ function CheckoutFlowPage() {
             onClose={() => {
               setSuccessModal(false);
               setCheckoutModal(false);
-              clearCart();
+              handleContinueShopping;
             }}
           />
         </div>
@@ -135,6 +143,7 @@ function CheckoutFlowPage() {
           tabActive={tabActive}
           setTabActive={setTabActive}
           sections={sections}
+          sectionCode={sectionCode}
         />
       </div>
     </div>

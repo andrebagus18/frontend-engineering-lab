@@ -12,12 +12,18 @@ type DocumentationProps = {
     title: string;
     icon: React.ElementType;
   }[];
+  sectionCode: {
+    title: string;
+    description: string;
+    code: string;
+  }[];
 };
 
 function Documentation({
   tabActive,
   setTabActive,
   sections,
+  sectionCode,
 }: DocumentationProps) {
   return (
     <section className="mt-4 rounded-lg border border-gray-200">
@@ -40,7 +46,9 @@ function Documentation({
       <div className="px-4 py-2 h-40">
         {tabActive === "overview" && <Overview />}
         {tabActive === "how-works" && <HowItWorks />}
-        {tabActive === "code-example" && <CodeExample />}
+        {tabActive === "code-example" && (
+          <CodeExample sectionCode={sectionCode} />
+        )}
         {tabActive === "data-flow" && <DataFlow />}
         {tabActive === "edge-cases" && <EdgeCases />}
       </div>

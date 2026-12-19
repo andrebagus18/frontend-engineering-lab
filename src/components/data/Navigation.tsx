@@ -89,6 +89,13 @@ export const navigationItems = [
       { id: "data-flow", title: "Data Flow", icon: Workflow },
       { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
     ],
+    concepts: [
+      "State management (useState)",
+      "Form validation & error handling",
+      "Utility functions (reusable validators)",
+      "Props & component comunication",
+      "Modal state management",
+    ],
     stacks: ["React", "Typescript", "Tailwind CSS"],
   },
   {

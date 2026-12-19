@@ -2,7 +2,7 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="space-y-6">
       <div>
-        <h3 className="text-xl font-bold text-gray-900">How It Works</h3>
+        <h3 className="text-xl font-semibold text-gray-900">How It Works</h3>
         <p className="mt-1 text-sm leading-relaxed text-gray-600">
           The checkout process follows a sequence of steps, starting from
           Shopping Cart and ending with a successful purchase confirmation.

@@ -2,7 +2,7 @@ function DataFlow() {
   return (
     <section id="data-flow" className="space-y-6">
       <div>
-        <h3 className="text-xl font-bold text-gray-900">Data Flow</h3>
+        <h3 className="text-xl font-semibold text-gray-900">Data Flow</h3>
         <p className="mt-2 text-sm leading-relaxed text-gray-600">
           Checkout data is managed by the parent page and passed to child
           components through props. Validation helpers handle format checking,

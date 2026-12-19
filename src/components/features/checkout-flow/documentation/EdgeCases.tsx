@@ -2,7 +2,7 @@ function EdgeCases() {
   return (
     <section id="edge-cases" className="space-y-6">
       <div>
-        <h3 className="text-xl font-bold text-gray-900">Edge Cases</h3>
+        <h3 className="text-xl font-semibold text-gray-900">Edge Cases</h3>
         <p className="mt-2 text-sm text-gray-600">
           These scenarios cover unexpected conditions that may affect the
           checkout process and user experience.

@@ -28,7 +28,7 @@ function Overview() {
       </div> */}
 
       <div>
-        <h3 className="text-xl font-bold text-gray-900">Overview</h3>
+        <h3 className="text-xl font-semibold text-gray-900">Overview</h3>
         <p className="mt-2 leading-relaxed text-gray-600">
           Checkout Flow is the next step after Shopping Cart. Users complete
           their shipping details, choose a payment method, and review their

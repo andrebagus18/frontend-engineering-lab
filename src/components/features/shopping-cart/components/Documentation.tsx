@@ -12,6 +12,11 @@ type DocumentationProps = {
     title: string;
     icon: React.ElementType;
   }[];
+  sectionCode: {
+    title: string;
+    description: string;
+    code: string;
+  }[];
 };
 
 function Documentation({
