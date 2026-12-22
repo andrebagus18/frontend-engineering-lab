@@ -1,5 +1,91 @@
 export const contentCodeExample = [
   {
+    path: "/shopping-cart",
+    sectionCode: [
+      {
+        title: "Add Product to Cart",
+        description:
+          "Add a selected product to the cart. If the product already exists, increase its quantity instead of adding a duplicate item.",
+        code: `const addToCart = (product: Product): void => {
+          const productCart = carts.find((item) => item.id === product.id);
+          if (productCart) {
+            setCarts((prev) => {
+              return prev.map((item) =>
+                item.id === product.id
+                  ? { ...item, quantity: item.quantity + 1 }
+                  : item,
+              );
+            });
+          } else {
+            return setCarts((prev) => [...prev, { ...product, quantity: 1 }]);
+          }
+        };`,
+        language: "tsx",
+      },
+      {
+        title: "Update Cart Quantity",
+        description:
+          "Increase or decrease product quantities using array mapping while automatically removing items when their quantity reaches zero.",
+        code: `const increase = (product: Product): void => {
+            setCarts((prev) => {
+              return prev.map((item) =>
+                item.id === product.id
+                  ? { ...item, quantity: item.quantity + 1 }
+                  : item,
+              );
+            });
+          };
+        
+          const decrease = (product: Product): void => {
+            setCarts((prev) => {
+              return prev
+                .map((item) =>
+                  item.id === product.id
+                    ? { ...item, quantity: item.quantity - 1 }
+                    : item,
+                )
+                .filter((item) => item.quantity > 0);
+            });
+          };`,
+        language: "tsx",
+      },
+      {
+        title: "Calculate Cart Summary",
+        description:
+          "Calculate the total number of items and payment amount dynamically using the reduce array method.",
+        code: ` const totalCarts = carts.reduce((total, item) => total + item.quantity, 0);`,
+      },
+      {
+        title: "Persist Cart Data",
+        description:
+          "Synchronize cart state with sessionStorage to preserve cart information during the current browser tab session.",
+        code: `const [carts, setCarts] = useState<CartItem[]>(() => {
+            const savedCarts = sessionStorage.getItem("carts");
+            return savedCarts ? JSON.parse(savedCarts) : [];
+          });`,
+        language: "tsx",
+      },
+      {
+        title: "Empty Cart Protection",
+        description:
+          "Prevent users from navigating to Checkout Flow when the shopping cart is empty by disabling checkout access and validating the cart before navigation.",
+        code: `const handleChekout = () => {
+            if (carts.length === 0) {
+              showAlert({
+                icon: "warning",
+                title: "Your cart is empty",
+                text: "Please add items to your shopping list.",
+                confirmButtonText: "confirm",
+              });
+            } else {
+              navigate("/checkout-flow");
+            }
+          };`,
+        language: "tsx",
+      },
+    ],
+  },
+  {
     path: "/checkout-flow",
     sectionCode: [
       {

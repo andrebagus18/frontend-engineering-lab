@@ -20,6 +20,7 @@ import {
   isValidPostalCode,
 } from "../features/checkout-flow/utils/helper";
 import { isValidPhoneNumber } from "libphonenumber-js";
+import { showAlert } from "../utils/alert";
 
 function CheckoutFlowPage() {
   const navigate = useNavigate();
@@ -56,14 +57,23 @@ function CheckoutFlowPage() {
     };
     setErrors(newErrors);
     const hasErrors = Object.values(newErrors).some((error) => error !== "");
-    if (hasErrors) {
-      return;
-    }
+    if (hasErrors) return;
+
     if (paymentMethod === "") {
       setPaymentErrors("Please select a payment method");
-    } else {
-      setPaymentErrors("");
+      return;
     }
+    setPaymentErrors("");
+
+    if (!Number.isFinite(payment) || payment <= 0) {
+      showAlert({
+        icon: "error",
+        title: "Invalid Order",
+        text: "Your payment total is invalid",
+      });
+      return;
+    }
+
     setCheckoutModal(true);
   };
   const handleContinueShopping = () => {

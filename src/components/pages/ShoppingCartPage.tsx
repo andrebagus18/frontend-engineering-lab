@@ -13,13 +13,18 @@ const contentTabs = [
 ];
 
 function ProductCatalog() {
-  const { tabActive, setTabActive, sections } = useOutletContext<{
+  const { tabActive, setTabActive, sections, sectionCode } = useOutletContext<{
     tabActive: string;
     setTabActive: (tab: string) => void;
     sections: {
       id: string;
       title: string;
       icon: React.ElementType;
+    }[];
+    sectionCode: {
+      title: string;
+      description: string;
+      code: string;
     }[];
   }>();
   const { products, loading, error } = useProducts();
@@ -95,6 +100,7 @@ function ProductCatalog() {
             tabActive={tabActive}
             setTabActive={setTabActive}
             sections={sections}
+            sectionCode={sectionCode}
           />
         </div>
       </div>

@@ -16,6 +16,7 @@ type DocumentationProps = {
     title: string;
     description: string;
     code: string;
+    language: string;
   }[];
 };
 
