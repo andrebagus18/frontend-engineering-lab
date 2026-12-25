@@ -1,4 +1,6 @@
-export const shoppingData = {
+import type { DocumentationData } from "../../../documentation/types/documentation.types";
+
+export const shoppingData: DocumentationData = {
   overview: {
     desc: "Shopping Cart is a feature that allows users to collect and manage selected products before proceeding to checkout. Users can add products to their cart, adjust item quantities, remove products, and review their total payment. The cart data is stored in sessionStorage to maintain cart information during the current browser tab session.",
     keyConcepts: [

@@ -3,9 +3,10 @@ import { Play, FileCode } from "lucide-react";
 import { useState, useRef } from "react";
 import { useOutletContext } from "react-router";
 import ContentCart from "../features/shopping-cart/components/ContentCart";
-import Documentation from "../features/shopping-cart/components/Documentation";
+import Documentation from "../documentation/Documentation";
 import { useProducts } from "../features/shopping-cart/hooks/useProducts";
 import { useCarts } from "../features/shopping-cart/hooks/useCarts";
+import { shoppingData } from "../features/shopping-cart/documentation/documentation.data";
 
 const contentTabs = [
   { id: "demo", label: "Live Demo", icon: Play },
@@ -66,7 +67,7 @@ function ProductCatalog() {
                   type="button"
                   key={content.id}
                   onClick={() => scrollClick(content.id)}
-                  className={`px-5 py-2 font-semibold flex items-center gap-2 cursor-pointer ml-1 ${tab ? "border-b-2 border-blue-600 text-blue-500" : "border-b-2 border-transparent text-slate-300"}`}
+                  className={`px-5 py-2 font-semibold flex items-center gap-2 cursor-pointer ml-1 ${tab ? "border-b-2 border-blue-600 text-blue-500" : "border-b-2 border-transparent text-gray-500"}`}
                 >
                   <Icon size={18} />
                   {content.label}
@@ -101,6 +102,7 @@ function ProductCatalog() {
             setTabActive={setTabActive}
             sections={sections}
             sectionCode={sectionCode}
+            data={shoppingData}
           />
         </div>
       </div>
