@@ -5,7 +5,7 @@ import ShippingForm from "../features/checkout-flow/components/ShippingForm";
 import PaymentMethod from "../features/checkout-flow/components/PaymentMethod";
 import OrderSummary from "../features/checkout-flow/components/OrderSummary";
 import NavHeader from "../molecules/NavHeader";
-import Documentation from "../features/checkout-flow/components/Documentation";
+import Documentation from "../documentation/Documentation";
 import type {
   Payment,
   PaymentErrors,
@@ -21,6 +21,7 @@ import {
 } from "../features/checkout-flow/utils/helper";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { showAlert } from "../utils/alert";
+import { checkoutData } from "../features/checkout-flow/documentation/documentation.data";
 
 function CheckoutFlowPage() {
   const navigate = useNavigate();
@@ -154,6 +155,7 @@ function CheckoutFlowPage() {
           setTabActive={setTabActive}
           sections={sections}
           sectionCode={sectionCode}
+          data={checkoutData}
         />
       </div>
     </div>

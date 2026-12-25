@@ -1,4 +1,6 @@
-export const checkoutData = {
+import type { DocumentationData } from "../../../documentation/types/documentation.types";
+
+export const checkoutData: DocumentationData = {
   overview: {
     desc: "Checkout Flow is the next step after Shopping Cart. Users complete their shipping details, choose a payment method, and review their order before confirming the purchase.",
     keyConcepts: [
@@ -37,7 +39,7 @@ export const checkoutData = {
       "✓ Cart reset and navigation after checkout.",
     ],
   },
-  howItWorks: {
+  howitworks: {
     desc: "The checkout process follows a sequence of steps, starting from Shopping Cart and ending with a successful purchase confirmation.",
     steps: [
       {
@@ -86,7 +88,7 @@ export const checkoutData = {
       { field: "Payment", validation: "Cash or Wallet required" },
     ],
   },
-  dataFlow: {
+  dataflow: {
     desc: "Checkout data is managed by the parent page and passed to child components through props. Validation helpers handle format checking, while modal components manage the confirmation experience.",
     flows: [
       { title: "Shopping Cart", desc: "Products and quantities" },
@@ -136,7 +138,7 @@ export const checkoutData = {
       },
     ],
   },
-  edgeCases: {
+  edgecases: {
     desc: "These scenarios cover unexpected conditions that may affect the checkout process and user experience.",
     cases: [
       {

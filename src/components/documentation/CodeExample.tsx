@@ -11,10 +11,10 @@ type CodeExampleProps = {
 
 function CodeExample({ sectionCode }: CodeExampleProps) {
   return (
-    <section id="code-example" className="space-y-6">
+    <section id="code-example" className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold">Code Examples</h2>
-        <p className="mt-2 text-sm text-slate-500">
+        <h2 className="text-xl font-semibold text-white">Code Examples</h2>
+        <p className="mt-2 text-sm text-slate-300">
           Explore the core implementation of the shopping cart.
         </p>
       </div>
@@ -22,8 +22,8 @@ function CodeExample({ sectionCode }: CodeExampleProps) {
         {sectionCode.map((item) => (
           <div>
             <div className="mb-2">
-              <h3 className="font-semibold">{item.title}</h3>
-              <p className="mt-1 text-sm text-gray-500">{item.description}</p>
+              <h3 className="font-semibold text-white">{item.title}</h3>
+              <p className="mt-1 text-sm text-slate-300">{item.description}</p>
             </div>
             <CodeBlock code={item.code} language={item.language} />
           </div>
