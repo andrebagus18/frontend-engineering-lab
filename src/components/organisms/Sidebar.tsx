@@ -11,7 +11,7 @@ function Sidebar() {
   );
 
   return (
-    <aside className="w-64 border-r border-gray-300 shrink-0 px-4 py-6">
+    <aside className="w-64 border-r border-gray-800 shrink-0 px-4 py-6">
       <section>
         <h2 className="mb-2 px-3 text-sm font-bold uppercase tracking-wide text-white">
           Getting Started
@@ -24,7 +24,7 @@ function Sidebar() {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500/50 text-blue-500 font-semibold" : "text-slate-500 hover:bg-blue-900"}`
+                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500 text-blue-500 font-semibold" : "text-slate-300 hover:bg-blue-900/20"}`
                 }
               >
                 <Icon size={18} />
@@ -35,7 +35,7 @@ function Sidebar() {
         </nav>
       </section>
 
-      <div className="border-t border-gray-300 my-6"></div>
+      <div className="border-t border-gray-800 my-6"></div>
 
       <section>
         <h2 className="mb-2 px-3 text-sm font-bold tracking-wide text-white">
@@ -49,7 +49,7 @@ function Sidebar() {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500/50 text-blue-500 font-semibold" : "text-slate-500 hover:bg-blue-900"}`
+                  `flex items-center gap-3 rounded-lg px-3 py-1 text-sm transition-colors ${isActive ? "bg-blue-900/10 border border-blue-500 text-blue-500 font-semibold" : "text-slate-300 hover:bg-blue-900/20"}`
                 }
               >
                 <Icon size={18} />
@@ -60,19 +60,19 @@ function Sidebar() {
         </nav>
       </section>
 
-      <div className="border-t border-gray-300 my-6"></div>
+      <div className="border-t border-gray-800 my-6"></div>
 
       <section>
         <h2 className="mb-2 px-3 text-sm font-bold uppercase tracking-wide">
           Resources
         </h2>
         <div className="flex flex-col gap-1 ml-4">
-          <div className="flex items-center gap-3 rounded-lg px-3 py-1 text-sm text-gray-700">
+          <div className="flex items-center gap-3 rounded-lg px-3 py-1 text-sm text-slate-300">
             <CodeXml size={18} />
             <span>Source Code</span>
             <ExternalLink size={14} className="ml-auto" />
           </div>
-          <div className="flex items-center gap-3 rounded-lg px-3 py-1 text-sm text-gray-700">
+          <div className="flex items-center gap-3 rounded-lg px-3 py-1 text-sm text-slate-300">
             <Send size={18} />
             <span>Deployment (Live)</span>
             <ExternalLink size={14} className="ml-auto" />

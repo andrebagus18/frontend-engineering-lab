@@ -57,7 +57,7 @@ function ProductCatalog() {
         {/* Page Header */}
         <NavHeader />
         <section>
-          <div className="flex items-center justify-start border border-gray-200 rounded-lg">
+          <div className="flex items-center justify-start border border-blue-500 rounded-lg">
             {contentTabs.map((content) => {
               const Icon = content.icon;
               const tab = isActiveTab === content.id;
@@ -66,7 +66,7 @@ function ProductCatalog() {
                   type="button"
                   key={content.id}
                   onClick={() => scrollClick(content.id)}
-                  className={`px-5 py-2 font-semibold flex items-center gap-2 cursor-pointer ${tab ? "border-b-2 border-blue-600 text-blue-500" : "border-b-2 border-transparent"}`}
+                  className={`px-5 py-2 font-semibold flex items-center gap-2 cursor-pointer ml-1 ${tab ? "border-b-2 border-blue-600 text-blue-500" : "border-b-2 border-transparent text-slate-300"}`}
                 >
                   <Icon size={18} />
                   {content.label}
@@ -77,7 +77,7 @@ function ProductCatalog() {
         </section>
 
         {/* Product Catalog */}
-        <div ref={useDemo} className="mt-6">
+        <div ref={useDemo} className="mt-4">
           <ContentCart
             products={products}
             loading={loading}

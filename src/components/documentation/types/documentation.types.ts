@@ -1,8 +1,15 @@
 export type Overview = {
-  overviewDesc: string;
+  desc: string;
   keyConcepts: {
     title: string;
     desc: string;
   }[];
   mainFeatures: string[];
+};
+
+export type HowItWorks = {
+  desc: string;
+  steps: {
+    step: number;
+  };
 };

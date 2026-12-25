@@ -29,9 +29,9 @@ function Documentation({
   return (
     <section
       id="documentation"
-      className="mt-4 rounded-lg border border-gray-200"
+      className="mt-4 rounded-lg border border-blue-500"
     >
-      <div className="flex gap-3 border-b border-gray-300">
+      <div className="flex gap-3 border-b border-gray-800">
         {sections.map((item) => {
           const Icon = item.icon;
           const isActive = tabActive === item.id;
@@ -47,7 +47,7 @@ function Documentation({
           );
         })}
       </div>
-      <div className="px-4 py-2 h-40">
+      <div className="px-4 py-2 h-120 overflow-y-scroll scrollbar-none">
         {tabActive === "overview" && <Overview />}
         {tabActive === "how-works" && <HowItWorks />}
         {tabActive === "code-example" && (

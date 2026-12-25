@@ -8,12 +8,12 @@ function IntroductionPage() {
         <NavHeader />
         <section
           id="about-project"
-          className="rounded-xl border border-blue-500/30 p-4"
+          className="rounded-xl border border-blue-500 bg-blue-900/10 p-4"
         >
-          <h2 className="text-xl font-semibold text-slate-200">
+          <h2 className="text-xl font-semibold text-white">
             What is Frontend Engineering Lab?
           </h2>
-          <div className="mt-2 space-y-2 text-slate-500">
+          <div className="mt-2 space-y-2 text-slate-300">
             <p>
               Frontend Engineering Lab is a hands-on learning project designed
               to explore frontend engineering concepts through practical
@@ -26,11 +26,11 @@ function IntroductionPage() {
             </p>
           </div>
         </section>
-        <section id="learning-objectives" className="mt-6">
-          <h2 className="text-xl font-semibold text-slate-200">
+        <section id="learning-objectives" className="mt-5">
+          <h2 className="text-xl font-semibold text-white">
             What You Will Learn?
           </h2>
-          <p className="mt-2 text-slate-500">
+          <p className="mt-2 text-slate-300">
             Explore essential frontend engineering concepts through hands-on
             practice.
           </p>
@@ -55,22 +55,22 @@ function IntroductionPage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-blue-500/30 p-5"
+                className="rounded-xl border border-blue-500 bg-blue-900/10 p-5"
               >
-                <h3 className="font-semibold text-slate-200">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-500">
+                <h3 className="font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-300">
                   {item.description}
                 </p>
               </div>
             ))}
           </div>
         </section>
-        <section id="interactive-features" className="mt-12">
+        <section id="interactive-features" className="mt-5">
           <div>
-            <h2 className="text-xl font-semibold text-slate-200">
+            <h2 className="text-xl font-semibold text-white">
               Explore Interactive Features
             </h2>
-            <p className="mt-3 text-slate-500">
+            <p className="mt-3 text-slate-300">
               Put your frontend knowledge into practice with these interactive
               demonstrations.
             </p>
@@ -121,12 +121,12 @@ function IntroductionPage() {
               <NavLink
                 key={feature.path}
                 to={feature.path}
-                className="group rounded-xl border border-blue-500/30 p-5 transition-colors hover:border-blue-500 hover:bg-blue-500/10"
+                className="group rounded-xl border border-blue-500 bg-blue-900/10 p-5 transition-colors hover:border-blue-500 hover:bg-blue-900/20"
               >
-                <h3 className="font-semibold text-slate-200 group-hover:text-blue-500">
+                <h3 className="font-semibold text-white group-hover:text-blue-500">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-500 group-hover:text-white">
+                <p className="mt-2 text-sm leading-6 text-slate-300 group-hover:text-white">
                   {feature.description}
                 </p>
                 <span className="mt-4 inline-block text-sm font-medium text-blue-500">
@@ -137,14 +137,12 @@ function IntroductionPage() {
           </div>
         </section>
         <section id="getting-started" className="mt-6 mb-10">
-          <h2 className="text-xl font-semibold text-slate-200">
-            Getting Started
-          </h2>
-          <p className="mt-3 text-slate-500">
+          <h2 className="text-xl font-semibold text-white">Getting Started</h2>
+          <p className="mt-1 text-slate-300">
             Ready to explore? Follow these simple steps to get started with
             Frontend Engineering Lab.
           </p>
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 space-y-3">
             {[
               {
                 step: "01",
@@ -172,12 +170,12 @@ function IntroductionPage() {
               },
             ].map((item) => (
               <div key={item.step} className="flex gap-4 items-center">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700/20 text-sm font-semibold text-blue-500 border-blue-500/30 border">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-900/10 text-sm font-semibold text-blue-500 border-blue-500 border">
                   {item.step}
                 </span>
                 <div>
-                  <h3 className="font-semibold text-slate-200">{item.title}</h3>
-                  <p className="text-sm leading-6 text-slate-500">
+                  <h3 className="font-semibold text-white">{item.title}</h3>
+                  <p className="text-sm leading-6 text-slate-300">
                     {item.description}
                   </p>
                 </div>
