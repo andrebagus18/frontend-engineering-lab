@@ -24,7 +24,7 @@ export type DataFLow = {
   desc: string;
   flows: {
     title: string;
-    dedsc: string;
+    desc: string;
   }[];
   stateRespon: {
     state: string;

@@ -7,10 +7,10 @@ type Props = {
 
 function Overview({ data }: Props) {
   return (
-    <section id="overview" className="space-y-6">
+    <section id="overview" className="space-y-4">
       <div>
         <h3 className="text-xl font-semibold text-white">Overview</h3>
-        <p className="mt-2 leading-relaxed text-slate-300">{data.desc}</p>
+        <p className="mt-1 leading-relaxed text-slate-300">{data.desc}</p>
       </div>
       <div>
         <h3 className="mb-2 text-lg font-bold text-white">Key Concepts</h3>

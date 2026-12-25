@@ -48,7 +48,7 @@ export const shoppingData: DocumentationData = {
       "Prevent checkout navigation when the cart is empty.",
     ],
   },
-  howItWorks: {
+  howitworks: {
     desc: "The Shopping Cart feature follows a process that allows users to manage selected products before proceeding to checkout.",
     steps: [
       {
@@ -119,7 +119,7 @@ export const shoppingData: DocumentationData = {
       },
     ],
   },
-  dataFlow: {
+  dataflow: {
     desc: "The Shopping Cart feature manages product data from the product listing to the cart summary and checkout navigation.",
     flows: [
       {
@@ -204,7 +204,7 @@ export const shoppingData: DocumentationData = {
       },
     ],
   },
-  edgeCases: {
+  edgecases: {
     desc: "These scenarios cover unexpected conditions that may affect the checkout process and user experience.",
     cases: [
       {

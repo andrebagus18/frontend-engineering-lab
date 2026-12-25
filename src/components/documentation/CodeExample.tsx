@@ -5,7 +5,7 @@ type CodeExampleProps = {
     title: string;
     description: string;
     code: string;
-    language: string;
+    language?: string;
   }[];
 };
 
