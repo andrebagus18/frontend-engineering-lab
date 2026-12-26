@@ -1,7 +1,7 @@
 import { Truck } from "lucide-react";
 import type { Shipping, ShippingErrors } from "../types/checkout.types";
 import type { Dispatch, SetStateAction } from "react";
-import { usePhoneInput } from "../utils/helper";
+import { filterPhoneInput } from "../utils/helper";
 
 type ShippingProps = {
   form: Shipping;
@@ -12,14 +12,14 @@ type ShippingProps = {
 
 function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-4 mb-3">
+    <section className="rounded-xl border border-blue-500 bg-blue-900/10 p-4 mb-3">
       <div className="mb-4 flex items-center gap-3">
-        <div className="rounded-lg bg-violet-50 p-2 text-violet-600">
+        <div className="rounded-lg bg-blue-900/10 border border-blue-500 p-2 text-blue-500">
           <Truck size={20} />
         </div>
         <div>
-          <h2 className="font-semibold text-gray-900">Shipping Information</h2>
-          <p className="text-sm text-gray-500">
+          <h2 className="font-semibold text-white">Shipping Information</h2>
+          <p className="text-sm text-slate-300">
             Where should we deliver your order?
           </p>
         </div>
@@ -27,7 +27,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
 
       <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Full Name</label>
+          <label className="text-sm font-medium text-white">Full Name</label>
           <input
             type="text"
             value={form.name}
@@ -36,7 +36,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               setErrors((prev) => ({ ...prev, name: "" }));
             }}
             placeholder="Enter your full name"
-            className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.name && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
@@ -45,7 +45,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
           )}
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">Email</label>
+          <label className="text-sm font-medium text-white">Email</label>
           <input
             type="email"
             value={form.email}
@@ -57,7 +57,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               setErrors((prev) => ({ ...prev, email: "" }));
             }}
             placeholder="name@gmail.com"
-            className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.email && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
@@ -66,14 +66,12 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
           )}
         </div>
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-gray-700">
-            Phone Number
-          </label>
+          <label className="text-sm font-medium text-white">Phone Number</label>
           <input
             type="tel"
             value={form.phone}
             onChange={(e) => {
-              const cleanPhone = usePhoneInput(e.target.value);
+              const cleanPhone = filterPhoneInput(e.target.value);
               if (cleanPhone !== null) {
                 setForm((prev) => ({
                   ...prev,
@@ -86,7 +84,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               }
             }}
             placeholder="Enter your phone number"
-            className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.phone && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
@@ -95,7 +93,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
           )}
         </div>
         <div className="space-y-1 sm:col-span-2">
-          <label className="text-sm font-medium text-gray-700">
+          <label className="text-sm font-medium text-white">
             Street Address
           </label>
           <textarea
@@ -109,7 +107,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               setErrors((prev) => ({ ...prev, address: "" }));
             }}
             placeholder="Enter your full address"
-            className="w-full resize-none rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.address && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
@@ -118,7 +116,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
           )}
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">City</label>
+          <label className="text-sm font-medium text-white">City</label>
           <input
             type="text"
             value={form.city}
@@ -130,7 +128,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               setErrors((prev) => ({ ...prev, city: "" }));
             }}
             placeholder="Enter city"
-            className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.city && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">
@@ -139,9 +137,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
           )}
         </div>
         <div className="space-y-1">
-          <label className="text-sm font-medium text-gray-700">
-            Postal Code
-          </label>
+          <label className="text-sm font-medium text-white">Postal Code</label>
           <input
             type="text"
             value={form.postalCode}
@@ -156,7 +152,7 @@ function ShippingForm({ form, setForm, errors, setErrors }: ShippingProps) {
               }));
             }}
             placeholder="Enter postal code"
-            className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            className="w-full rounded-lg mt-1 border border-gray-800 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
           {errors.postalCode && (
             <p className="px-2 py-1 rounded-sm border-l-2 bg-red-200/40 border-red-500 text-red-500 text-sm w-full">

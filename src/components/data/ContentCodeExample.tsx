@@ -106,15 +106,15 @@ export const contentCodeExample = [
         description:
           "Create reusable validation functions for email, phone and postal code formats.",
         code: `export function usePhoneInput(value: string): string | null {
-  if (!/^\+?[0-9]*$/.test(value)) return null;
+  if (!/^\\+?[0-9]*$/.test(value)) return null;
   if (value.length > 16) return null;
   return value;
 }
 export function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim());
 }
 export function isValidPostalCode(postalCode: string): boolean {
-  return /^\d+$/.test(postalCode.trim());
+  return /^\\d+$/.test(postalCode.trim());
 }
 
         `,

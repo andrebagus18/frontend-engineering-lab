@@ -1,4 +1,4 @@
-export function usePhoneInput(value: string): string | null {
+export function filterPhoneInput(value: string): string | null {
   if (!/^\+?[0-9]*$/.test(value)) return null;
   if (value.length > 16) return null;
   return value;

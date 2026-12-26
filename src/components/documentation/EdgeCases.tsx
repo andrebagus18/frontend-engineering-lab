@@ -16,7 +16,10 @@ function EdgeCases({ data }: Props) {
         {data.cases.map((item, index) => {
           const color = colors[index % colors.length];
           return (
-            <div className={`rounded-xl border ${color.card} p-4`}>
+            <div
+              className={`rounded-xl border ${color.card} p-4`}
+              key={item.title}
+            >
               <h4 className={`font-semibold ${color.title}`}>{item.title}</h4>
               <p className="mt-1 text-sm text-slate-300">{item.desc}</p>
             </div>

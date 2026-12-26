@@ -1,6 +1,6 @@
 import Overview from "./Overview";
 import HowItWorks from "./HowItWorks";
-import DataFlow from "./DataFLow";
+import DataFlow from "./DataFlow";
 import EdgeCases from "./EdgeCases";
 import CodeExample from "./CodeExample";
 import type { DocumentationData } from "./types/documentation.types";

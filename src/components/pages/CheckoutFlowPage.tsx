@@ -78,7 +78,8 @@ function CheckoutFlowPage() {
     setCheckoutModal(true);
   };
   const handleContinueShopping = () => {
-    (clearCart(), navigate("/shopping-cart"));
+    clearCart();
+    navigate("/shopping-cart");
   };
   const { tabActive, setTabActive, sections, sectionCode } = useOutletContext<{
     tabActive: string;
@@ -102,16 +103,16 @@ function CheckoutFlowPage() {
           <NavHeader />
           <button
             onClick={() => navigate("/shopping-cart")}
-            className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-gray-500 transition hover:text-violet-600 cursor-pointer"
+            className="absolute right-0 top-0 mb-5 flex items-center gap-2 text-sm text-slate-300 transition hover:text-blue-500 cursor-pointer"
           >
             <ArrowLeft size={16} />
             Back to Shopping Cart
           </button>
         </div>
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-3">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-3">
           {/* Left Column */}
-          <div className="overflow-y-scroll h-100 scrollbar-none scroll-smooth scroll-pt-4">
+          <div className="min-w-0 overflow-y-scroll h-120 scrollbar-none scroll-smooth scroll-pt-4">
             <ShippingForm
               form={form}
               setForm={setForm}
@@ -146,7 +147,7 @@ function CheckoutFlowPage() {
             onClose={() => {
               setSuccessModal(false);
               setCheckoutModal(false);
-              handleContinueShopping;
+              handleContinueShopping();
             }}
           />
         </div>

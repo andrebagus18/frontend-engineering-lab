@@ -18,7 +18,10 @@ function Overview({ data }: Props) {
           {data.keyConcepts.map((concept, index) => {
             const color = colors[index % colors.length];
             return (
-              <div className={`rounded-xl border ${color.card} p-4`}>
+              <div
+                className={`rounded-xl border ${color.card} p-4`}
+                key={concept.title}
+              >
                 <h4 className={`font-semibold ${color.title}`}>
                   {concept.title}
                 </h4>

@@ -20,7 +20,7 @@ function CodeExample({ sectionCode }: CodeExampleProps) {
       </div>
       <div className="space-y-3">
         {sectionCode.map((item) => (
-          <div>
+          <div key={item.title}>
             <div className="mb-2">
               <h3 className="font-semibold text-white">{item.title}</h3>
               <p className="mt-1 text-sm text-slate-300">{item.description}</p>

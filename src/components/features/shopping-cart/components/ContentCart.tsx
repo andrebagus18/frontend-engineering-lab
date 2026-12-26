@@ -99,17 +99,17 @@ function ContentCart({
           <p className="text-sm italic text-red-500">Not found!</p>
         )}
       </div>
-      <div className="min-w-0 rounded-lg border border-blue-500 p-2 flex flex-col shadow-lg">
+      <div className="min-w-0 rounded-lg border border-blue-500 p-2 flex flex-col shadow-lg h-140">
         <div className="flex p-3 items-center justify-between">
           <div className="flex items-center gap-2 font-bold text-white">
             <ShoppingCart size={18} /> Your Cart
           </div>
         </div>
-        <div className="p-2 px-0 border-t border-gray-800">
+        <div className="p-2 px-0 border-t border-gray-800 overflow-y-scroll scrollbar-none">
           {carts.length > 0 ? (
             carts.map((cart) => (
               <div
-                className="flex p-1 items-center justify-between border-b border-gray-800 bg-slate-400/30"
+                className="flex p-1 items-center justify-between border-b border-gray-800 bg-slate-400/30 "
                 key={cart.id}
               >
                 <img
@@ -117,7 +117,7 @@ function ContentCart({
                   alt={cart.title}
                   className="w-10 h-10 object-contain"
                 />
-                <div className="flex flex-col">
+                <div className="flex flex-col min-w-0 flex-1">
                   <span className="text-xs font-bold text-white">
                     {cart.title}
                   </span>

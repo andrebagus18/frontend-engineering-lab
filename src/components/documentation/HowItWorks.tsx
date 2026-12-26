@@ -18,7 +18,10 @@ function HowItWorks({ data }: Props) {
         {data.steps.map((step, index) => {
           const color = colors[index % colors.length];
           return (
-            <div className="flex gap-4 rounded-xl border border-gray-800 p-4">
+            <div
+              className="flex gap-4 rounded-xl border border-gray-800 p-4"
+              key={step.title}
+            >
               <div
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-bold border ${color.card} ${color.title}`}
               >
