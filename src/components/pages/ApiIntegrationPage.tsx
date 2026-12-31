@@ -2,8 +2,19 @@ import NavHeader from "../molecules/NavHeader";
 import Cards from "../features/api-integration/components/Cards";
 import ApiIntegration from "../features/api-integration/components/ApiPlayground";
 import Response from "../features/api-integration/components/Response";
+import { useApi } from "../features/api-integration/hooks/useApi";
 
 function ApiIntegrationPage() {
+  const {
+    method,
+    setMethod,
+    endpoint,
+    setEndpoint,
+    loading,
+    setErrors,
+    handleSendRequest,
+  } = useApi();
+
   return (
     <div className="space-y-4 p-5 md:p-6">
       {/* Page Header */}
@@ -22,7 +33,14 @@ function ApiIntegrationPage() {
       <Cards />
 
       {/* API Playground */}
-      <ApiIntegration />
+      <ApiIntegration
+        method={method}
+        setMethod={setMethod}
+        endpoint={endpoint}
+        setEndpoint={setEndpoint}
+        loading={loading}
+        handleSendRequest={handleSendRequest}
+      />
 
       {/* Response Viewer */}
       <Response />

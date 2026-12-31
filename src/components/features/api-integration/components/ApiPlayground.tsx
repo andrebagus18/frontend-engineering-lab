@@ -1,6 +1,24 @@
 import { Send, Terminal } from "lucide-react";
+import type { HttpMethodReq } from "../types/api.types";
+import type { Dispatch, SetStateAction } from "react";
 
-function ApiIntegration() {
+type ApiProps = {
+  method: HttpMethodReq;
+  setMethod: Dispatch<SetStateAction<HttpMethodReq>>;
+  endpoint: string;
+  setEndpoint: Dispatch<SetStateAction<string>>;
+  loading: boolean;
+  handleSendRequest: () => Promise<void>;
+};
+
+function ApiIntegration({
+  method,
+  setMethod,
+  endpoint,
+  setEndpoint,
+  loading,
+  handleSendRequest,
+}: ApiProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-blue-900 bg-gray-900">
       {/* Playground Header */}
@@ -28,6 +46,8 @@ function ApiIntegration() {
           <div className="flex flex-col gap-2 sm:flex-row">
             <select
               defaultValue="GET"
+              value={method}
+              onChange={(e) => setMethod(e.target.value as HttpMethodReq)}
               className="rounded-lg border px-2 text-md font-semibold text-green-600 outline-none dark:border-gray-800 dark:bg-gray-800"
             >
               <option value="GET">GET</option>
@@ -38,6 +58,8 @@ function ApiIntegration() {
             </select>
             <input
               type="text"
+              value={endpoint}
+              onChange={(e) => setEndpoint(e.target.value)}
               defaultValue="https://dummyjson.com/products"
               placeholder="Enter API endpoint..."
               className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-700 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200"
@@ -45,11 +67,12 @@ function ApiIntegration() {
 
             <button
               type="button"
-              disabled
-              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white opacity-60"
+              onClick={handleSendRequest}
+              disabled={!endpoint.trim()}
+              className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-medium text-white opacity-60 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Send size={15} />
-              Send
+              {loading ? "Loading..." : "Send"}
             </button>
           </div>
         </div>

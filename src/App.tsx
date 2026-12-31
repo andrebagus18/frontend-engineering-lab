@@ -5,7 +5,7 @@ import IntroductionPage from "./components/pages/IntroductingPage";
 import ProjectOverviewPage from "./components/pages/ProjectOverviewPage";
 import ProductCatalog from "./components/pages/ShoppingCartPage";
 import CheckoutFlow from "./components/pages/CheckoutFlowPage";
-import ApiIntegrationPage from "./components/pages/ApiIntegration";
+import ApiIntegrationPage from "./components/pages/ApiIntegrationPage";
 
 function App() {
   return (
