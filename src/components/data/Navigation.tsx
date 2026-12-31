@@ -102,7 +102,17 @@ export const navigationItems = [
     section: "Features",
     name: "Api Integration",
     path: "/api-integration",
+    desc: "Explore HTTP requests and integrate APIs with React.",
     icon: Plug,
+    sections: [
+      { id: "overview", title: "Overview", icon: BookOpenText },
+      { id: "how-works", title: "How It Works", icon: ListChevronsUpDown },
+      { id: "code-example", title: "Code Example", icon: CodeXml },
+      { id: "data-flow", title: "Data Flow", icon: Workflow },
+      { id: "edge-cases", title: "Edge Cases", icon: GraphRing },
+    ],
+    concepts: [],
+    stacks: ["React", "Typescript", "Axios", "Tailwind CSS"],
   },
   {
     section: "Features",

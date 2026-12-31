@@ -5,6 +5,7 @@ import IntroductionPage from "./components/pages/IntroductingPage";
 import ProjectOverviewPage from "./components/pages/ProjectOverviewPage";
 import ProductCatalog from "./components/pages/ShoppingCartPage";
 import CheckoutFlow from "./components/pages/CheckoutFlowPage";
+import ApiIntegrationPage from "./components/pages/ApiIntegration";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/project-overview" element={<ProjectOverviewPage />} />
             <Route path="/shopping-cart" element={<ProductCatalog />} />
             <Route path="/checkout-flow" element={<CheckoutFlow />} />
+            <Route path="/api-integration" element={<ApiIntegrationPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -7,7 +7,7 @@ function NavHeader() {
   const activeTab = navigationItems.find((item) => item.path === pathname);
 
   return (
-    <header className="mb-6">
+    <header className="mb-4">
       <span className="flex items-center text-md font-semibold tracking-wider text-slate-300">
         {activeTab?.section} <ChevronRight size={18} className="mx-2" />{" "}
         <span className="text-blue-500">{activeTab?.name}</span>
